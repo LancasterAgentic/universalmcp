@@ -1,7 +1,7 @@
 # UniversalMCP Full Endpoint Catalog (16,893 Remote MCP Servers)
 
 > Complete 1-fetch index of all UniversalMCP remote Streamable HTTP MCP endpoints and live setup guides. Operated by Lancaster Agentic LLC (ops@universalmcp.app).
-> Flagship Hub: https://api.universalmcp.app/mcp | Website: https://universalmcp.app | Pricing: Free ($0/mo for 1 user/domain) & Team ($25/additional user/mo).
+> Flagship Hub: https://api.universalmcp.app/mcp | Website: https://universalmcp.app | Pricing: 100% Free for individuals and teams.
 
 - &AI [Legal & Compliance] | Endpoint: https://api.universalmcp.app/mcp/ai | Guide: https://universalmcp.app/mcp/ai
 - &money Engage [AI, Data & Automation] | Endpoint: https://api.universalmcp.app/mcp/money-engage | Guide: https://universalmcp.app/mcp/money-engage

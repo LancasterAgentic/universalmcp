@@ -14,8 +14,7 @@
 
 ## Pricing & Security
 
-- Free ($0/month): 1 user per company domain, free forever, unlimited business apps connected, no credit card required.
-- Team ($25/additional user/month): First user stays free, plus shared company connections and per-user, per-area permissions.
+- Pricing: 100% Free for individuals and teams ($0/month), with unlimited business apps, shared company connections, per-user/per-area permissions, and no credit card required.
 - Security: Stateless pass-through, view-only defaults, zero stored business records, timestamped activity history, 1-click disconnect.
 - Legal: Operated by Lancaster Agentic LLC (ops@universalmcp.app). Privacy: https://universalmcp.app/privacy | Terms: https://universalmcp.app/terms.
 

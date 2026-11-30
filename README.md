@@ -12,7 +12,7 @@ UniversalMCP gives your AI assistant live, permission-controlled access to your 
 - **Flagship Hub Endpoint (Streamable HTTP):** `https://api.universalmcp.app/mcp`
 - **Dedicated Per-App Endpoints:** `https://api.universalmcp.app/mcp/<slug>`
 - **Authentication:** OAuth 2.0 / 2.1 Dynamic Discovery (`/.well-known/oauth-protected-resource`) with bring-your-own app credentials
-- **Pricing:** **Free (`$0/mo`)** for 1 user per company domain with unlimited apps forever; **Team (`$25/additional user/mo`)** for shared company connections and per-user, per-area permissions
+- **Pricing:** **100% Free for individuals and teams** (unlimited apps, unlimited users, no credit card required)
 - **Operator:** [Lancaster Agentic LLC](https://universalmcp.app) (`ops@universalmcp.app`)
 
 ---
@@ -169,10 +169,8 @@ Every single supported business app has its own dedicated remote MCP endpoint (`
 
 - **Zero stored business records:** UniversalMCP acts as a stateless pass-through connector. Your passwords never appear in AI chat threads, and business records are never stored at rest or used to train AI models.
 - **View-only defaults & 1-click disconnect:** New app connections start in view-only mode, every action is logged in a timestamped activity timeline, and any app can be disconnected in one click.
-- **Per-user, per-area permissions (Team plan):** Control exactly which software areas each teammate can view or update (such as Customers, Invoices, Orders, or Inventory). For newly connected apps, immediate access works right away while custom per-area controls are built within 24 hours.
-- **Simple Pricing:**
-  - **Free (`$0/month`):** 1 user per company domain, free forever, unlimited business apps connected, works with ChatGPT, Claude, GrokBot, and other AI apps, no credit card required.
-  - **Team (`$25/additional user/month`):** First user stays free, plus shared company connections and per-user, per-area permissions across your domain.
+- **Per-user, per-area permissions:** Control exactly which software areas each teammate can view or update (such as Customers, Invoices, Orders, or Inventory). For newly connected apps, immediate access works right away while custom per-area controls are built within 24 hours.
+- **Pricing:** **100% Free for individuals and teams** (`$0/month`), with unlimited business apps, shared company connections, per-user/per-area permissions, full activity history, 1-click disconnect, and no credit card required.
 
 ---
 

@@ -469,4 +469,4 @@ Every remote endpoint below speaks Streamable HTTP MCP with OAuth 2.0 / 2.1 Dyna
 
 [Prev: U](./u.md) | [Full A-Z Index](./README.md) | [Next: W](./w.md)
 
-Operated by **Lancaster Agentic LLC** (`ops@universalmcp.app`). Free (`$0/mo`) for 1 user per company domain with unlimited apps; Team (`$25/additional user/mo`).
+Operated by **Lancaster Agentic LLC** (`ops@universalmcp.app`). 100% Free for individuals and teams.
