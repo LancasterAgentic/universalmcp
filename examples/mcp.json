@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "universalmcp": {
+      "url": "https://api.universalmcp.app/mcp"
+    },
+    "givebutter": {
+      "url": "https://api.universalmcp.app/mcp/givebutter"
+    }
+  }
+}
