@@ -151,6 +151,18 @@ Browse all **16,893+ live business software guides** at [https://universalmcp.ap
 | **DevTools & Security** | Split (Harness) | `https://api.universalmcp.app/mcp/split-harness` | [Split (Harness) MCP Guide](https://universalmcp.app/mcp/split-harness) |
 | **DevTools & Security** | Osano | `https://api.universalmcp.app/mcp/osano` | [Osano MCP Guide](https://universalmcp.app/mcp/osano) |
 
+
+### Browse All 16,893 MCP Servers (A-Z Directory)
+
+Every single supported business app has its own dedicated remote MCP endpoint (`https://api.universalmcp.app/mcp/<slug>`) and live setup guide (`https://universalmcp.app/mcp/<slug>`), split into 35 fast-loading directory pages so GitHub renders 100% of rows with zero truncation:
+
+**[0-9](docs/directory/0-9.md) | [A](docs/directory/a-1.md) | [B](docs/directory/b-1.md) | [C](docs/directory/c-1.md) | [D](docs/directory/d.md) | [E](docs/directory/e.md) | [F](docs/directory/f.md) | [G](docs/directory/g.md) | [H](docs/directory/h.md) | [I](docs/directory/i.md) | [J](docs/directory/j.md) | [K](docs/directory/k.md) | [L](docs/directory/l.md) | [M](docs/directory/m-1.md) | [N](docs/directory/n.md) | [O](docs/directory/o.md) | [P](docs/directory/p-1.md) | [Q](docs/directory/q.md) | [R](docs/directory/r.md) | [S](docs/directory/s-1.md) | [T](docs/directory/t-1.md) | [U](docs/directory/u.md) | [V](docs/directory/v.md) | [W](docs/directory/w.md) | [X](docs/directory/x.md) | [Y](docs/directory/y.md) | [Z](docs/directory/z.md)**
+
+- **Full A-Z Directory & Category Index:** [`docs/directory/README.md`](./docs/directory/README.md)
+- **AI Crawler Index (`llms.txt`):** [`llms.txt`](./llms.txt)
+- **Complete 1-Fetch Endpoint List (`llms-full.txt`):** [`llms-full.txt`](./llms-full.txt)
+- **Machine-Readable TSV (`16,893` rows):** [`catalog/endpoints.tsv`](./catalog/endpoints.tsv)
+
 ---
 
 ## Security, Permissions & Pricing
