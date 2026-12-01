@@ -4,7 +4,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-app.universalmcp%2Fhub-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-**Connect ChatGPT, Claude, GrokBot, and other AI apps to 16,893+ business software APIs over stateless remote Streamable HTTP MCP.**
+**Connect ChatGPT, Claude, Claude Code, Cursor, VS Code, and other AI apps to 16,893+ business software APIs over stateless remote Streamable HTTP MCP.**
 
 UniversalMCP gives your AI assistant live, permission-controlled access to your CRM, accounting, fundraising, helpdesk, ecommerce, project management, HR, and DevOps tools in under 60 seconds, with no local runtime to install and zero stored business records.
 
@@ -12,7 +12,7 @@ UniversalMCP gives your AI assistant live, permission-controlled access to your 
 - **Flagship Hub Endpoint (Streamable HTTP):** `https://api.universalmcp.app/mcp`
 - **Dedicated Per-App Endpoints:** `https://api.universalmcp.app/mcp/<slug>`
 - **Authentication:** OAuth 2.0 / 2.1 Dynamic Discovery (`/.well-known/oauth-protected-resource`) with bring-your-own app credentials
-- **Pricing:** **100% Free for individuals and teams** (unlimited apps, unlimited users, no credit card required)
+- **Pricing:** **100% free for everyone** (individuals and teams) (unlimited apps, unlimited users, no credit card required)
 - **Operator:** [Lancaster Agentic LLC](https://universalmcp.app) (`ops@universalmcp.app`)
 
 ---
@@ -50,11 +50,6 @@ Both endpoint modes speak standard MCP over Streamable HTTP and advertise RFC 97
    ```
 3. Click **Add** and complete the OAuth 2.0 browser sign-in prompt.
 
-### GrokBot
-
-1. Open **GrokBot** and open **Integrations / MCP Connections -> Add Remote MCP Server**.
-2. Paste `https://api.universalmcp.app/mcp` (or `https://api.universalmcp.app/mcp/<slug>`).
-3. Authorize via OAuth 2.0 to connect your business apps with view-only defaults and 1-click disconnect.
 
 ### Claude Code
 
@@ -110,6 +105,40 @@ Add the following to `~/.codeium/windsurf/mcp_config.json`:
   }
 }
 ```
+
+---
+
+## Vertical Repository Network (22 Industry Repos - 16,893 Free MCP Servers)
+
+Every single one of our **16,893 live business software MCP servers** is organized by industry vertical into 22 dedicated, fast-loading GitHub repositories (with micro-category tables inside `stacks/` so GitHub renders 100% of endpoints with zero truncation):
+
+| Vertical Repository | Industry Focus | Apps | Featured Software |
+|---|---|---:|---|
+| [`LancasterAgentic/accounting-erp-mcp-servers`](https://github.com/LancasterAgentic/accounting-erp-mcp-servers) | Accounting & ERP | 905 | QuickBooks Online, Stripe, Xero, NetSuite, Sage Intacct |
+| [`LancasterAgentic/ai-automation-mcp-servers`](https://github.com/LancasterAgentic/ai-automation-mcp-servers) | AI & Automation | 1,841 | Tableau, Bubble, UPS, LangChain, Smartsheet |
+| [`LancasterAgentic/business-operations-mcp-servers`](https://github.com/LancasterAgentic/business-operations-mcp-servers) | Business Operations & Vertical SaaS | 341 | Coursera, TinyURL, Namecheap, Huntress, Dreamhost |
+| [`LancasterAgentic/communications-productivity-mcp-servers`](https://github.com/LancasterAgentic/communications-productivity-mcp-servers) | Communications & Productivity | 2,400 | Slack, Zoom, Microsoft Word, Microsoft Outlook, Cisco Webex Meetings |
+| [`LancasterAgentic/construction-real-estate-mcp-servers`](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers) | Construction & Real Estate | 186 | Buildium, Autodesk Construction Cloud, Guesty, Brightly (Asset Essentials), AppFolio Association Manager |
+| [`LancasterAgentic/crm-sales-mcp-servers`](https://github.com/LancasterAgentic/crm-sales-mcp-servers) | CRM & Sales | 1,615 | HubSpot, Mailchimp, Salesforce, Pipedrive, ActiveCampaign |
+| [`LancasterAgentic/customer-support-mcp-servers`](https://github.com/LancasterAgentic/customer-support-mcp-servers) | Customer Support & ITSM | 333 | Eventbrite, Zendesk, Freshdesk, Kayako, Crisp |
+| [`LancasterAgentic/data-analytics-bi-mcp-servers`](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers) | Data, Analytics & BI | 963 | Hotjar, MySQL, Meraki Dashboard, PostgreSQL, DVP Data |
+| [`LancasterAgentic/devops-security-mcp-servers`](https://github.com/LancasterAgentic/devops-security-mcp-servers) | DevOps, Cloud & Security | 1,943 | Okta, Fastly, Vanta, DigiCert, OpsGenie |
+| [`LancasterAgentic/ecommerce-mcp-servers`](https://github.com/LancasterAgentic/ecommerce-mcp-servers) | E-Commerce & Retail | 626 | Shopify, ShipHero, Katana Cloud Manufacturing, BigCommerce, ShipStation |
+| [`LancasterAgentic/education-lms-mcp-servers`](https://github.com/LancasterAgentic/education-lms-mcp-servers) | Education & LMS | 266 | Moodle, TalentLMS, KnowBe4, Connecteam, Blackbaud Education Management (ONScool / SIS) |
+| [`LancasterAgentic/field-service-mcp-servers`](https://github.com/LancasterAgentic/field-service-mcp-servers) | Field Service, Trades & Automotive | 395 | ServiceTitan, Procore, Jobber, Buildertrend, Housecall Pro |
+| [`LancasterAgentic/finance-fintech-mcp-servers`](https://github.com/LancasterAgentic/finance-fintech-mcp-servers) | Finance, FinTech & Insurance | 356 | Braintree, Authorize.net, Yandex, Razorpay, Wufoo |
+| [`LancasterAgentic/healthcare-medical-mcp-servers`](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers) | Healthcare & Medical | 390 | Jane App, athenaOne, ControlUp ONE, ezyVet, Thousand Eyes for MPO and REO |
+| [`LancasterAgentic/hospitality-events-mcp-servers`](https://github.com/LancasterAgentic/hospitality-events-mcp-servers) | Hospitality, Events & Leisure | 405 | Cvent, Mindbody, SevenRooms, Weezevent, Booking Experts |
+| [`LancasterAgentic/hr-payroll-mcp-servers`](https://github.com/LancasterAgentic/hr-payroll-mcp-servers) | HR, Payroll & Recruiting | 644 | Gusto, Canvas LMS, ADP Workforce Now, Lever, Paychex |
+| [`LancasterAgentic/legal-compliance-mcp-servers`](https://github.com/LancasterAgentic/legal-compliance-mcp-servers) | Legal & Compliance | 281 | PracticePanther, Smokeball, Filevine, Harvey, ZeroTier |
+| [`LancasterAgentic/logistics-supply-chain-mcp-servers`](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers) | Logistics, Freight & Fleet | 196 | DHL, Oracle Transportation Management (OTM), Innovative IES TMS, Swoogo, ForeFlight |
+| [`LancasterAgentic/manufacturing-inventory-mcp-servers`](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers) | Manufacturing, Inventory & Wholesale | 561 | Fishbowl Inventory, inFlow Inventory, Unleashed Software, Plex Smart Manufacturing Platform, ProShop ERP |
+| [`LancasterAgentic/marketing-analytics-mcp-servers`](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers) | Marketing & Growth | 1,533 | Teachable, Marketo, ConvertKit, Adobe Workfront, Linktree |
+| [`LancasterAgentic/nonprofit-mcp-servers`](https://github.com/LancasterAgentic/nonprofit-mcp-servers) | Nonprofit, Fundraising & Civic | 153 | Givebutter, Bloomerang, Donorbox, WildApricot, Little Green Light |
+| [`LancasterAgentic/project-management-mcp-servers`](https://github.com/LancasterAgentic/project-management-mcp-servers) | Project Management & Workspaces | 560 | Asana, Jira, Monday.com, OpenTable, Notion |
+| **Total (22 Vertical Repos)** | **100% Full Live Catalog** | **16,893** | **All 16,893 business software APIs (100% free)** |
+
+Looking to wrap a custom internal or private API? Use [`LancasterAgentic/openapi-to-mcp`](https://github.com/LancasterAgentic/openapi-to-mcp).
 
 ---
 
@@ -170,7 +199,7 @@ Every single supported business app has its own dedicated remote MCP endpoint (`
 - **Zero stored business records:** UniversalMCP acts as a stateless pass-through connector. Your passwords never appear in AI chat threads, and business records are never stored at rest or used to train AI models.
 - **View-only defaults & 1-click disconnect:** New app connections start in view-only mode, every action is logged in a timestamped activity timeline, and any app can be disconnected in one click.
 - **Per-user, per-area permissions:** Control exactly which software areas each teammate can view or update (such as Customers, Invoices, Orders, or Inventory). For newly connected apps, immediate access works right away while custom per-area controls are built within 24 hours.
-- **Pricing:** **100% Free for individuals and teams** (`$0/month`), with unlimited business apps, shared company connections, per-user/per-area permissions, full activity history, 1-click disconnect, and no credit card required.
+- **Pricing:** **100% free for everyone** (individuals and teams) (`$0/month`), with unlimited business apps, shared company connections, per-user/per-area permissions, full activity history, 1-click disconnect, and no credit card required.
 
 ---
 
