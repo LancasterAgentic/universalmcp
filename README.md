@@ -1,30 +1,32 @@
-# UniversalMCP
+# Universal MCP
 
-[![UniversalMCP MCP connector](https://glama.ai/mcp/connectors/app.universalmcp/hub/badges/score.svg)](https://glama.ai/mcp/connectors/app.universalmcp/hub)
+[![Universal MCP connector](https://glama.ai/mcp/connectors/app.universalmcp/hub/badges/score.svg)](https://glama.ai/mcp/connectors/app.universalmcp/hub)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-app.universalmcp%2Fhub-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-**Connect ChatGPT, Claude, Claude Code, Cursor, VS Code, and other AI apps to 16,893+ business software APIs over stateless remote Streamable HTTP MCP.**
+**Connect ChatGPT, Claude, Claude Code, Cursor, VS Code, and other AI tools to 16,893+ software APIs over stateless remote Streamable HTTP MCP.**
 
-UniversalMCP gives your AI assistant live, permission-controlled access to your CRM, accounting, fundraising, helpdesk, ecommerce, project management, HR, and DevOps tools in under 60 seconds, with no local runtime to install and zero stored business records.
+Universal MCP gives your AI assistant live, permission-controlled access to your CRM, accounting, fundraising, helpdesk, ecommerce, project management, HR, and DevOps tools in under 60 seconds, with no local runtime to install and zero stored business records.
 
 - **Website & Directory:** [https://universalmcp.app](https://universalmcp.app)
 - **Flagship Hub Endpoint (Streamable HTTP):** `https://api.universalmcp.app/mcp`
-- **Dedicated Per-App Endpoints:** `https://api.universalmcp.app/mcp/<slug>`
-- **Authentication:** OAuth 2.0 / 2.1 Dynamic Discovery (`/.well-known/oauth-protected-resource`) with bring-your-own app credentials
-- **Pricing:** **100% free for everyone** (individuals and teams) (unlimited apps, unlimited users, no credit card required)
-- **Operator:** [Lancaster Agentic LLC](https://universalmcp.app) (`ops@universalmcp.app`)
+- **Dedicated Per-Software Endpoints:** `https://api.universalmcp.app/mcp/<slug>`
+- **Authentication:** OAuth 2.0 / 2.1 Dynamic Discovery (`/.well-known/oauth-protected-resource`) with bring-your-own credentials
+- **Pricing:** **Free forever** core tier for individuals and teams (unlimited connections, unlimited users, no credit card required; subject to reasonable fair-use limits and our [Terms of Service](https://universalmcp.app/terms))
+- **Operator:** [Lancaster Agentic LLC](https://universalmcp.app) (`2021 Synergy Ln, Sarasota, FL 34240, USA`; `support@lancasteragentic.com`)
+
+> **Important Compliance Notice (No HIPAA / No BAA):** Universal MCP is **not** HIPAA-compliant, is **not** PCI-DSS certified for payment cardholder data, and **Lancaster Agentic LLC does not execute Business Associate Agreements (BAAs)** for the free Universal MCP service. Do **not** connect clinical EHRs or transmit Protected Health Information (PHI), patient medical records, payment card numbers, or Social Security numbers through Universal MCP.
 
 ---
 
 ## How Endpoints Work
 
-UniversalMCP exposes two remote Streamable HTTP MCP patterns:
+Universal MCP exposes two remote Streamable HTTP MCP patterns:
 
-1. **Flagship Hub (`https://api.universalmcp.app/mcp`)**: Connect once to access all business apps linked to your UniversalMCP account.
-2. **Per-App Endpoints (`https://api.universalmcp.app/mcp/<slug>`)**: Connect a single dedicated app directly (for example, `https://api.universalmcp.app/mcp/givebutter` or `https://api.universalmcp.app/mcp/quickbooks`).
+1. **Flagship Hub (`https://api.universalmcp.app/mcp`)**: Connect once to access all software linked to your Universal MCP workspace.
+2. **Per-Software Endpoints (`https://api.universalmcp.app/mcp/<slug>`)**: Connect a single dedicated software directly (for example, `https://api.universalmcp.app/mcp/givebutter` or `https://api.universalmcp.app/mcp/quickbooks`).
 
-Both endpoint modes speak standard MCP over Streamable HTTP and advertise RFC 9728 OAuth 2.0 / 2.1 Protected Resource Metadata automatically, so modern AI apps handle sign-in natively without manual token copying.
+Both endpoint modes speak standard Model Context Protocol (MCP) over Streamable HTTP and advertise RFC 9728 OAuth 2.0 / 2.1 Protected Resource Metadata automatically, so modern AI tools handle sign-in natively without manual token copying.
 
 ---
 
@@ -33,18 +35,18 @@ Both endpoint modes speak standard MCP over Streamable HTTP and advertise RFC 97
 ### ChatGPT
 
 1. Open **ChatGPT** and go to **Settings -> Apps & Connectors -> Create** (Developer Mode or Custom Connector).
-2. Enter the server name (`UniversalMCP` or your specific app name).
+2. Enter the server name (`Universal MCP` or your specific software name).
 3. Paste the remote MCP URL:
    ```text
    https://api.universalmcp.app/mcp
    ```
-   *(Or a dedicated per-app URL such as `https://api.universalmcp.app/mcp/givebutter`.)*
-4. Select **OAuth** authentication and click **Create**, then sign in through your app's standard login screen.
+   *(Or a dedicated per-software URL such as `https://api.universalmcp.app/mcp/givebutter`.)*
+4. Select **OAuth** authentication and click **Create**, then sign in through your software's standard login screen.
 
 ### Claude (Web & Desktop)
 
 1. Open **Claude** and go to **Settings -> Connectors -> Add custom connector**.
-2. Set the name to `UniversalMCP` and paste the remote MCP URL:
+2. Set the name to `Universal MCP` and paste the remote MCP URL:
    ```text
    https://api.universalmcp.app/mcp
    ```
@@ -108,11 +110,11 @@ Add the following to `~/.codeium/windsurf/mcp_config.json`:
 
 ---
 
-## Vertical Repository Network (22 Industry Repos - 16,893 Free MCP Servers)
+## Vertical Repository Network (21 Commercial Vertical Repos)
 
-Every single one of our **16,893 live business software MCP servers** is organized by industry vertical into 22 dedicated, fast-loading GitHub repositories (with micro-category tables inside `stacks/` so GitHub renders 100% of endpoints with zero truncation):
+Our commercial software MCP catalog is organized by industry vertical into dedicated, fast-loading GitHub repositories (with micro-category tables inside `stacks/` so GitHub renders 100% of endpoints with zero truncation). Note: Universal MCP does **not** offer a HIPAA BAA and is **not** intended for clinical EHRs or Protected Health Information (PHI); only non-regulated commercial and operational workflows are supported.
 
-| Vertical Repository | Industry Focus | Apps | Featured Software |
+| Vertical Repository | Industry Focus | Tools | Featured Software |
 |---|---|---:|---|
 | [`LancasterAgentic/accounting-erp-mcp-servers`](https://github.com/LancasterAgentic/accounting-erp-mcp-servers) | Accounting & ERP | 905 | QuickBooks Online, Stripe, Xero, NetSuite, Sage Intacct |
 | [`LancasterAgentic/ai-automation-mcp-servers`](https://github.com/LancasterAgentic/ai-automation-mcp-servers) | AI & Automation | 1,841 | Tableau, Bubble, UPS, LangChain, Smartsheet |
@@ -126,17 +128,16 @@ Every single one of our **16,893 live business software MCP servers** is organiz
 | [`LancasterAgentic/ecommerce-mcp-servers`](https://github.com/LancasterAgentic/ecommerce-mcp-servers) | E-Commerce & Retail | 626 | Shopify, ShipHero, Katana Cloud Manufacturing, BigCommerce, ShipStation |
 | [`LancasterAgentic/education-lms-mcp-servers`](https://github.com/LancasterAgentic/education-lms-mcp-servers) | Education & LMS | 266 | Moodle, TalentLMS, KnowBe4, Connecteam, Blackbaud Education Management (ONScool / SIS) |
 | [`LancasterAgentic/field-service-mcp-servers`](https://github.com/LancasterAgentic/field-service-mcp-servers) | Field Service, Trades & Automotive | 395 | ServiceTitan, Procore, Jobber, Buildertrend, Housecall Pro |
-| [`LancasterAgentic/finance-fintech-mcp-servers`](https://github.com/LancasterAgentic/finance-fintech-mcp-servers) | Finance, FinTech & Insurance | 356 | Braintree, Authorize.net, Yandex, Razorpay, Wufoo |
-| [`LancasterAgentic/healthcare-medical-mcp-servers`](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers) | Healthcare & Medical | 390 | Jane App, athenaOne, ControlUp ONE, ezyVet, Thousand Eyes for MPO and REO |
+| [`LancasterAgentic/finance-fintech-mcp-servers`](https://github.com/LancasterAgentic/finance-fintech-mcp-servers) | Finance & FinTech (non-PCI operational workflows only) | 356 | Braintree, Authorize.net, Yandex, Razorpay, Wufoo |
 | [`LancasterAgentic/hospitality-events-mcp-servers`](https://github.com/LancasterAgentic/hospitality-events-mcp-servers) | Hospitality, Events & Leisure | 405 | Cvent, Mindbody, SevenRooms, Weezevent, Booking Experts |
-| [`LancasterAgentic/hr-payroll-mcp-servers`](https://github.com/LancasterAgentic/hr-payroll-mcp-servers) | HR, Payroll & Recruiting | 644 | Gusto, Canvas LMS, ADP Workforce Now, Lever, Paychex |
+| [`LancasterAgentic/hr-payroll-mcp-servers`](https://github.com/LancasterAgentic/hr-payroll-mcp-servers) | HR & Recruiting (non-SSN/non-PHI operational workflows only) | 644 | Gusto, Canvas LMS, ADP Workforce Now, Lever, Paychex |
 | [`LancasterAgentic/legal-compliance-mcp-servers`](https://github.com/LancasterAgentic/legal-compliance-mcp-servers) | Legal & Compliance | 281 | PracticePanther, Smokeball, Filevine, Harvey, ZeroTier |
 | [`LancasterAgentic/logistics-supply-chain-mcp-servers`](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers) | Logistics, Freight & Fleet | 196 | DHL, Oracle Transportation Management (OTM), Innovative IES TMS, Swoogo, ForeFlight |
 | [`LancasterAgentic/manufacturing-inventory-mcp-servers`](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers) | Manufacturing, Inventory & Wholesale | 561 | Fishbowl Inventory, inFlow Inventory, Unleashed Software, Plex Smart Manufacturing Platform, ProShop ERP |
 | [`LancasterAgentic/marketing-analytics-mcp-servers`](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers) | Marketing & Growth | 1,533 | Teachable, Marketo, ConvertKit, Adobe Workfront, Linktree |
 | [`LancasterAgentic/nonprofit-mcp-servers`](https://github.com/LancasterAgentic/nonprofit-mcp-servers) | Nonprofit, Fundraising & Civic | 153 | Givebutter, Bloomerang, Donorbox, WildApricot, Little Green Light |
 | [`LancasterAgentic/project-management-mcp-servers`](https://github.com/LancasterAgentic/project-management-mcp-servers) | Project Management & Workspaces | 560 | Asana, Jira, Monday.com, OpenTable, Notion |
-| **Total (22 Vertical Repos)** | **100% Full Live Catalog** | **16,893** | **All 16,893 business software APIs (100% free)** |
+| **Total (21 Commercial Vertical Repos)** | **Commercial Vertical Index** | **16,503** | **Free core tier (subject to fair-use limits & Terms)** |
 
 Looking to wrap a custom internal or private API? Use [`LancasterAgentic/openapi-to-mcp`](https://github.com/LancasterAgentic/openapi-to-mcp).
 
@@ -196,20 +197,29 @@ Every single supported business app has its own dedicated remote MCP endpoint (`
 
 ## Security, Permissions & Pricing
 
-- **Zero stored business records:** UniversalMCP acts as a stateless pass-through connector. Your passwords never appear in AI chat threads, and business records are never stored at rest or used to train AI models.
-- **View-only defaults & 1-click disconnect:** New app connections start in view-only mode, every action is logged in a timestamped activity timeline, and any app can be disconnected in one click.
-- **Per-user, per-area permissions:** Control exactly which software areas each teammate can view or update (such as Customers, Invoices, Orders, or Inventory). For newly connected apps, immediate access works right away while custom per-area controls are built within 24 hours.
-- **Pricing:** **100% free for everyone** (individuals and teams) (`$0/month`), with unlimited business apps, shared company connections, per-user/per-area permissions, full activity history, 1-click disconnect, and no credit card required.
+- **Zero stored business records:** Universal MCP acts as a stateless pass-through connector. Your passwords and API keys stay sealed in your workspace vault, never appear in AI chat threads, and business records are never stored at rest or used to train AI models.
+- **Per-person, per-area permissions & 1-click View Only lock:** Workspace owners control **Off**, **Read**, or **Write** permissions per teammate and per software area (such as Customers, Invoices, Orders, or Inventory). Invited teammates start with access **Off** until an admin grants specific areas, and workspace owners can lock any connection or teammate to **View Only** (read-only) or disconnect any software in one click. Every action is logged in a timestamped activity timeline.
+- **No HIPAA / No BAA:** Universal MCP is **not** HIPAA-compliant, is **not** PCI-DSS certified for cardholder data, and **Lancaster Agentic LLC does not sign Business Associate Agreements (BAAs)** for the free Universal MCP service. Do not connect clinical EHRs or transmit PHI, payment card numbers, or SSNs.
+- **Pricing:** **Free forever** core tier for individuals and teams, with unlimited connected software, shared company connections, per-user/per-area permissions, activity history, 1-click disconnect, and no credit card required (subject to reasonable technical fair-use limits and our [Terms of Service](https://universalmcp.app/terms)).
 
 ---
 
 ## Links & Legal
 
 - **Homepage:** [https://universalmcp.app](https://universalmcp.app)
+- **Security Architecture:** [https://universalmcp.app/security](https://universalmcp.app/security)
 - **Official MCP Registry:** [app.universalmcp/hub](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
 - **Glama Connector Listing:** [glama.ai/mcp/connectors/app.universalmcp/hub](https://glama.ai/mcp/connectors/app.universalmcp/hub)
 - **Privacy Policy:** [https://universalmcp.app/privacy](https://universalmcp.app/privacy)
 - **Terms of Service:** [https://universalmcp.app/terms](https://universalmcp.app/terms)
-- **Contact:** `ops@universalmcp.app`
+- **Data Processing Addendum (DPA):** [https://universalmcp.app/dpa](https://universalmcp.app/dpa)
+- **Subprocessors:** [https://universalmcp.app/subprocessors](https://universalmcp.app/subprocessors)
+- **Acceptable Use Policy:** [https://universalmcp.app/aup](https://universalmcp.app/aup)
+- **Security Contact (RFC 9116):** [https://universalmcp.app/.well-known/security.txt](https://universalmcp.app/.well-known/security.txt)
+- **Contact:** `support@lancasteragentic.com` (privacy/DPA: `privacy@lancasteragentic.com`, legal/trademark takedowns: `legal@lancasteragentic.com`)
 
-Operated by **Lancaster Agentic LLC**. Licensed under the [MIT License](./LICENSE).
+### Non-Affiliation & License Scope
+
+Universal MCP is an independent interoperability service operated by **Lancaster Agentic LLC** (`2021 Synergy Ln, Sarasota, FL 34240, USA`) and is not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, The Linux Foundation / LF Projects, LLC, or any listed software vendor. **Model Context Protocol®** is a registered trademark of LF Projects, LLC. All third-party product names and trademarks belong to their respective owners.
+
+The [MIT License](./LICENSE) in this repository applies solely to the documentation and example configuration files in this repository and does not grant rights to the hosted Universal MCP service or any Lancaster Agentic LLC or third-party trademarks.
