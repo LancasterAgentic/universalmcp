@@ -1,92 +1,37 @@
 # Universal MCP
 
-> Stateless remote Streamable HTTP MCP hub connecting ChatGPT, Claude, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 16,893+ software APIs with OAuth 2.0 / 2.1 Dynamic Discovery and zero stored business records. Operated by Lancaster Agentic LLC.
+> Stateless remote Streamable HTTP MCP hub connecting ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 120,607 clean, deduped software tools with OAuth 2.0 / 2.1 Dynamic Discovery. 100% Free for individuals and teams. Zero business records stored at rest (API keys and OAuth tokens are envelope-encrypted in vault). Operated by Lancaster Agentic LLC.
 
 ## Core Endpoints
 
-- [Universal MCP Homepage](https://universalmcp.app): Interactive directory and instant MCP link generator.
-- [Flagship Multi-Software Hub Endpoint](https://api.universalmcp.app/mcp): Single Streamable HTTP MCP server for all connected software.
-- [Per-Software Endpoint Pattern](https://api.universalmcp.app/mcp/{slug}): Dedicated Streamable HTTP MCP server for any single supported software.
-- [Per-Software Setup Guide Pattern](https://universalmcp.app/mcp/{slug}): Step-by-step setup guide for ChatGPT, Claude, Cursor, and other AI tools.
-- [Official MCP Registry Entry](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest): Verified `app.universalmcp/hub` registry record.
-- [Glama Connector Listing](https://glama.ai/mcp/connectors/app.universalmcp/hub): Glama hosted MCP connector listing.
-- [Quickstart README](https://github.com/LancasterAgentic/universalmcp/blob/main/README.md): Client setup snippets and featured guides.
+- [Universal MCP Homepage](https://universalmcp.app): Interactive directory of 120,607 software tools.
+- [Flagship Multi-Software Hub](https://api.universalmcp.app/mcp): Single Streamable HTTP MCP server for all connected software.
+- [Per-Software Endpoint Pattern](https://api.universalmcp.app/mcp/{slug}): Dedicated Streamable HTTP MCP server.
+- [Per-Software Setup Guide Pattern](https://universalmcp.app/mcp/{slug}): Setup guide for ChatGPT, Claude, Gemini, Cursor & VS Code.
+- [Public Directory Search MCP](https://universalmcp.app/mcp/directory): Zero-auth MCP search over all 120,607 software tools.
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest): Verified `app.universalmcp/hub` listing.
 
-## Pricing, Security & Compliance
+## 22 Vertical Catalog Repositories (100% Coverage: 120,607 Tools)
 
-- Pricing: Free forever core tier for individuals and teams, with unlimited connected software, shared company connections, per-user/per-area permissions, and no credit card required (subject to reasonable technical fair-use limits and Terms of Service).
-- Security & Permissions: Stateless pass-through, granular per-person and per-area Off/Read/Write permissions with 1-click View Only lock (invited teammates start at Off until granted access), zero stored business records, timestamped activity history, 1-click disconnect.
-- Compliance (No HIPAA / No BAA): Universal MCP is not HIPAA-compliant, is not PCI-DSS certified for payment cardholder data, and Lancaster Agentic LLC does not execute Business Associate Agreements (BAAs) for the free Universal MCP service. Do not connect clinical EHRs or transmit Protected Health Information (PHI), patient medical records, payment card numbers, or Social Security numbers.
-- Legal & Trust: Operated by Lancaster Agentic LLC (2021 Synergy Ln, Sarasota, FL 34240, USA; support@lancasteragentic.com). Privacy: https://universalmcp.app/privacy | Terms: https://universalmcp.app/terms | DPA: https://universalmcp.app/dpa | Subprocessors: https://universalmcp.app/subprocessors | AUP: https://universalmcp.app/aup | Security: https://universalmcp.app/security | security.txt: https://universalmcp.app/.well-known/security.txt.
-
-## Complete 1-Fetch Machine-Readable Indexes
-
-- [llms-full.txt](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/llms-full.txt): All 16,893 remote MCP endpoints and live setup guides in one plain-text file.
-- [catalog/endpoints.tsv](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/catalog/endpoints.tsv): Tab-separated index (`slug`, `name`, `category`, `mcp_endpoint_url`, `setup_guide_url`) of all 16,893 apps.
-- [Directory Index](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/README.md): Master A-Z directory index and category breakdown.
-
-## Sharded A-Z Markdown Directory
-
-- [0-9 (102 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/0-9.md): &AI .. 社群管理系統
-- [A (1/2) (562 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/a-1.md): Afi to AML
-- [A (2/2) (562 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/a-2.md): AML to Azu
-- [B (1/2) (441 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/b-1.md): BLI to Blu
-- [B (2/2) (440 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/b-2.md): Blu to Bku
-- [C (1/2) (758 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/c-1.md): CMe to Clo
-- [C (2/2) (757 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/c-2.md): Clo to Cyz
-- [D (761 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/d.md): D-EDGE .. Dytto
-- [E (728 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/e.md): e-Boekhouden.nl .. EzzyCRM
-- [F (746 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/f.md): F5 Private Offers .. Fyrebox
-- [G (525 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/g.md): G Accon For Xero .. Gymvue Leads
-- [H (453 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/h.md): H-WEB .. Hystruct
-- [I (599 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/i.md): i-Genie .. iZooto
-- [J (190 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/j.md): J-AI Assistant for .. JW Player
-- [K (349 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/k.md): K Factors .. Kyvio 2
-- [L (650 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/l.md): L2S .. Lyzr
-- [M (1/2) (481 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/m-1.md): MSE to Met
-- [M (2/2) (481 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/m-2.md): Met to MyZ
-- [N (415 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/n.md): N+ All Access .. Néo Sphère
-- [O (504 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/o.md): Oanda .. Ozone
-- [P (1/2) (531 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/p-1.md): PCI to Plu
-- [P (2/2) (531 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/p-2.md): plu to PyT
-- [Q (225 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/q.md): Q Ware CMMS .. Qzzr
-- [R (767 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/r.md): R2 Copilot: Privat .. Rétine
-- [S (1/3) (581 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/s-1.md): S4L to Shi
-- [S (2/3) (581 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/s-2.md): Shi to Spe
-- [S (3/3) (579 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/s-3.md): Spe to Szy
-- [T (1/2) (523 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/t-1.md): t0g to Tig
-- [T (2/2) (522 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/t-2.md): Tik to Typ
-- [U (237 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/u.md): U.S. Oral Surgery  .. UXsniff
-- [V (457 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/v.md): V-Unite .. Vyte
-- [W (462 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/w.md): w2x .. WysePlatform
-- [X (79 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/x.md): X-Cart .. XYPN
-- [Y (100 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/y.md): y.gy .. YäRKEN
-- [Z (214 apps)](https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/docs/directory/z.md): Z Workforce .. Zywave
-
-## Vertical Repository Network (21 Commercial Vertical Repos, 16,503 Tools)
-
-- [Accounting & ERP (905 tools)](https://github.com/LancasterAgentic/accounting-erp-mcp-servers): Accounting & ERP MCP servers for ChatGPT, Claude, and AI agents. Connect 905 tools (QuickBooks Online, Stripe, Xero, NetSuite, Sage Intacct, and more) via Streamable HTTP. Free core tier.
-- [AI & Automation (1,841 tools)](https://github.com/LancasterAgentic/ai-automation-mcp-servers): AI & Automation MCP servers for ChatGPT, Claude, and AI agents. Connect 1,841 tools (Tableau, Bubble, UPS, LangChain, Smartsheet, and more) via Streamable HTTP. Free core tier.
-- [Business Operations & Vertical SaaS (341 tools)](https://github.com/LancasterAgentic/business-operations-mcp-servers): Business Operations & Vertical SaaS MCP servers for ChatGPT, Claude, and AI agents. Connect 341 tools (Coursera, TinyURL, Namecheap, Huntress, Dreamhost, and more) via Streamable HTTP. Free core tier.
-- [Communications & Productivity (2,400 tools)](https://github.com/LancasterAgentic/communications-productivity-mcp-servers): Communications & Productivity MCP servers for ChatGPT, Claude, and AI agents. Connect 2,400 tools (Slack, Zoom, Microsoft Word, Microsoft Outlook, Cisco Webex Meetings, and more) via Streamable HTTP. Free core tier.
-- [Construction & Real Estate (186 tools)](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers): Construction & Real Estate MCP servers for ChatGPT, Claude, and AI agents. Connect 186 tools (Buildium, Autodesk Construction Cloud, Guesty, Brightly (Asset Essentials), AppFolio Association Manager, and more) via Streamable HTTP. Free core tier.
-- [CRM & Sales (1,615 tools)](https://github.com/LancasterAgentic/crm-sales-mcp-servers): CRM & Sales MCP servers for ChatGPT, Claude, and AI agents. Connect 1,615 tools (HubSpot, Mailchimp, Salesforce, Pipedrive, ActiveCampaign, and more) via Streamable HTTP. Free core tier.
-- [Customer Support & ITSM (333 tools)](https://github.com/LancasterAgentic/customer-support-mcp-servers): Customer Support & ITSM MCP servers for ChatGPT, Claude, and AI agents. Connect 333 tools (Eventbrite, Zendesk, Freshdesk, Kayako, Crisp, and more) via Streamable HTTP. Free core tier.
-- [Data, Analytics & BI (963 tools)](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers): Data, Analytics & BI MCP servers for ChatGPT, Claude, and AI agents. Connect 963 tools (Hotjar, MySQL, Meraki Dashboard, PostgreSQL, DVP Data, and more) via Streamable HTTP. Free core tier.
-- [DevOps, Cloud & Security (1,943 tools)](https://github.com/LancasterAgentic/devops-security-mcp-servers): DevOps, Cloud & Security MCP servers for ChatGPT, Claude, and AI agents. Connect 1,943 tools (Okta, Fastly, Vanta, DigiCert, OpsGenie, and more) via Streamable HTTP. Free core tier.
-- [E-Commerce & Retail (626 tools)](https://github.com/LancasterAgentic/ecommerce-mcp-servers): E-Commerce & Retail MCP servers for ChatGPT, Claude, and AI agents. Connect 626 tools (Shopify, ShipHero, Katana Cloud Manufacturing, BigCommerce, ShipStation, and more) via Streamable HTTP. Free core tier.
-- [Education & LMS (266 tools)](https://github.com/LancasterAgentic/education-lms-mcp-servers): Education & LMS MCP servers for ChatGPT, Claude, and AI agents. Connect 266 tools (Moodle, TalentLMS, KnowBe4, Connecteam, Blackbaud Education Management (ONScool / SIS), and more) via Streamable HTTP. Free core tier.
-- [Field Service, Trades & Automotive (395 tools)](https://github.com/LancasterAgentic/field-service-mcp-servers): Field Service, Trades & Automotive MCP servers for ChatGPT, Claude, and AI agents. Connect 395 tools (ServiceTitan, Procore, Jobber, Buildertrend, Housecall Pro, and more) via Streamable HTTP. Free core tier.
-- [Finance & FinTech (356 tools, non-PCI operational workflows only)](https://github.com/LancasterAgentic/finance-fintech-mcp-servers): Finance & FinTech MCP servers for non-PCI operational workflows via Streamable HTTP (Braintree, Authorize.net, Yandex, Razorpay, Wufoo, and more). Free core tier.
-- [Hospitality, Events & Leisure (405 tools)](https://github.com/LancasterAgentic/hospitality-events-mcp-servers): Hospitality, Events & Leisure MCP servers for ChatGPT, Claude, and AI agents. Connect 405 tools (Cvent, Mindbody, SevenRooms, Weezevent, Booking Experts, and more) via Streamable HTTP. Free core tier.
-- [HR & Recruiting (644 tools, non-SSN/non-PHI operational workflows only)](https://github.com/LancasterAgentic/hr-payroll-mcp-servers): HR & Recruiting MCP servers for non-SSN/non-PHI operational workflows via Streamable HTTP (Gusto, Canvas LMS, ADP Workforce Now, Lever, Paychex, and more). Free core tier.
-- [Legal & Compliance (281 tools)](https://github.com/LancasterAgentic/legal-compliance-mcp-servers): Legal & Compliance MCP servers for ChatGPT, Claude, and AI agents. Connect 281 tools (PracticePanther, Smokeball, Filevine, Harvey, ZeroTier, and more) via Streamable HTTP. Free core tier.
-- [Logistics, Freight & Fleet (196 tools)](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers): Logistics, Freight & Fleet MCP servers for ChatGPT, Claude, and AI agents. Connect 196 tools (DHL, Oracle Transportation Management (OTM), Innovative IES TMS, Swoogo, ForeFlight, and more) via Streamable HTTP. Free core tier.
-- [Manufacturing, Inventory & Wholesale (561 tools)](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers): Manufacturing, Inventory & Wholesale MCP servers for ChatGPT, Claude, and AI agents. Connect 561 tools (Fishbowl Inventory, inFlow Inventory, Unleashed Software, Plex Smart Manufacturing Platform, ProShop ERP, and more) via Streamable HTTP. Free core tier.
-- [Marketing & Growth (1,533 tools)](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers): Marketing & Growth MCP servers for ChatGPT, Claude, and AI agents. Connect 1,533 tools (Teachable, Marketo, ConvertKit, Adobe Workfront, Linktree, and more) via Streamable HTTP. Free core tier.
-- [Nonprofit, Fundraising & Civic (153 tools)](https://github.com/LancasterAgentic/nonprofit-mcp-servers): Nonprofit, Fundraising & Civic MCP servers for ChatGPT, Claude, and AI agents. Connect 153 tools (Givebutter, Bloomerang, Donorbox, WildApricot, Little Green Light, and more) via Streamable HTTP. Free core tier.
-- [Project Management & Workspaces (560 tools)](https://github.com/LancasterAgentic/project-management-mcp-servers): Project Management & Workspaces MCP servers for ChatGPT, Claude, and AI agents. Connect 560 tools (Asana, Jira, Monday.com, OpenTable, Notion, and more) via Streamable HTTP. Free core tier.
-
-## Non-Affiliation & License Scope
-
-Universal MCP is an independent interoperability service operated by Lancaster Agentic LLC (2021 Synergy Ln, Sarasota, FL 34240, USA) and is not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, The Linux Foundation / LF Projects, LLC, or any listed software vendor. Model Context Protocol® is a registered trademark of LF Projects, LLC. All third-party product names and trademarks belong to their respective owners. The repository MIT License applies solely to documentation and example configs in this repository, not to the hosted Universal MCP service or trademarks.
+- [Accounting & ERP (22,669 tools)](https://github.com/LancasterAgentic/accounting-erp-mcp-servers): 91 Markdown shards.
+- [Business Operations & Specialized Verticals (21,675 tools)](https://github.com/LancasterAgentic/business-operations-mcp-servers): 84 Markdown shards.
+- [Marketing & Analytics (8,815 tools)](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers): 37 Markdown shards.
+- [AI & Automation (8,135 tools)](https://github.com/LancasterAgentic/ai-automation-mcp-servers): 33 Markdown shards.
+- [Manufacturing, Inventory & Automotive (7,972 tools)](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers): 34 Markdown shards.
+- [DevOps & IT Security (7,600 tools)](https://github.com/LancasterAgentic/devops-security-mcp-servers): 31 Markdown shards.
+- [Healthcare & Practice Operations (7,429 tools)](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers): 31 Markdown shards.
+- [E-Commerce & Retail (6,993 tools)](https://github.com/LancasterAgentic/ecommerce-mcp-servers): 29 Markdown shards.
+- [Legal & Compliance (4,994 tools)](https://github.com/LancasterAgentic/legal-compliance-mcp-servers): 21 Markdown shards.
+- [CRM & Sales (4,782 tools)](https://github.com/LancasterAgentic/crm-sales-mcp-servers): 19 Markdown shards.
+- [Construction & Real Estate (4,105 tools)](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers): 18 Markdown shards.
+- [HR & Payroll (3,534 tools)](https://github.com/LancasterAgentic/hr-payroll-mcp-servers): 14 Markdown shards.
+- [Communications & Productivity (2,571 tools)](https://github.com/LancasterAgentic/communications-productivity-mcp-servers): 11 Markdown shards.
+- [Education & LMS (1,814 tools)](https://github.com/LancasterAgentic/education-lms-mcp-servers): 8 Markdown shards.
+- [Hospitality & Events (1,554 tools)](https://github.com/LancasterAgentic/hospitality-events-mcp-servers): 7 Markdown shards.
+- [Finance & FinTech (1,403 tools)](https://github.com/LancasterAgentic/finance-fintech-mcp-servers): 6 Markdown shards.
+- [Customer Support & Success (1,048 tools)](https://github.com/LancasterAgentic/customer-support-mcp-servers): 5 Markdown shards.
+- [Data, Analytics & BI (951 tools)](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers): 4 Markdown shards.
+- [Logistics & Supply Chain (944 tools)](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers): 4 Markdown shards.
+- [Field Service & Trades (708 tools)](https://github.com/LancasterAgentic/field-service-mcp-servers): 3 Markdown shards.
+- [Project Management (632 tools)](https://github.com/LancasterAgentic/project-management-mcp-servers): 3 Markdown shards.
+- [Nonprofit & Civic (279 tools)](https://github.com/LancasterAgentic/nonprofit-mcp-servers): 2 Markdown shards.

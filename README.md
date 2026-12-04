@@ -2,224 +2,100 @@
 
 [![Universal MCP connector](https://glama.ai/mcp/connectors/app.universalmcp/hub/badges/score.svg)](https://glama.ai/mcp/connectors/app.universalmcp/hub)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-app.universalmcp%2Fhub-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
+[![Pricing: 100% Free](https://img.shields.io/badge/Pricing-100%25%20Free-16a34a)](https://universalmcp.app)
+[![npm @universalmcp/mcp](https://img.shields.io/npm/v/@universalmcp/mcp)](https://www.npmjs.com/package/@universalmcp/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-**Connect ChatGPT, Claude, Claude Code, Cursor, VS Code, and other AI tools to 16,893+ software APIs over stateless remote Streamable HTTP MCP.**
+**Connect ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 120,607 clean, deduped business software tools over stateless remote Streamable HTTP MCP.**
 
-Universal MCP gives your AI assistant live, permission-controlled access to your CRM, accounting, fundraising, helpdesk, ecommerce, project management, HR, and DevOps tools in under 60 seconds, with no local runtime to install and zero stored business records.
+Universal MCP gives your AI assistant live, permission-controlled access to your CRM, accounting, ERP, fundraising, helpdesk, ecommerce, project management, HR, and DevOps software in under 60 seconds, with no local runtime to install and zero stored business records.
 
-- **Website & Directory:** [https://universalmcp.app](https://universalmcp.app)
+- **Website & Live Directory (120,607 Tools):** [https://universalmcp.app](https://universalmcp.app)
 - **Flagship Hub Endpoint (Streamable HTTP):** `https://api.universalmcp.app/mcp`
 - **Dedicated Per-Software Endpoints:** `https://api.universalmcp.app/mcp/<slug>`
-- **Authentication:** OAuth 2.0 / 2.1 Dynamic Discovery (`/.well-known/oauth-protected-resource`) with bring-your-own credentials
-- **Pricing:** **Free forever** core tier for individuals and teams (unlimited connections, unlimited users, no credit card required; subject to reasonable fair-use limits and our [Terms of Service](https://universalmcp.app/terms))
-- **Operator:** [Lancaster Agentic LLC](https://universalmcp.app) (`2021 Synergy Ln, Sarasota, FL 34240, USA`; `support@lancasteragentic.com`)
+- **Public Directory Search MCP (No Login):** `https://universalmcp.app/mcp/directory`
+- **CLI Bridge (`npm`):** `npx @universalmcp/mcp login`
+- **Authentication & Security:** OAuth 2.0 / 2.1 Dynamic Discovery (`/.well-known/oauth-protected-resource`) with bring-your-own credentials. Zero business records are stored at rest; API keys and OAuth tokens are envelope-encrypted in our vault with view-only defaults and per-user/per-area permissions.
+- **Pricing:** **100% Free** for individuals and teams (unlimited software tools, shared company connections, per-user/per-area permissions, no credit card required; subject to our [Terms of Service](https://universalmcp.app/terms)).
+- **Operator:** **[Lancaster Agentic LLC](https://lancasteragentic.com/)** (`2021 Synergy Ln, Sarasota, FL 34240, USA`; `support@lancasteragentic.com`)
 
 > **Important Compliance Notice (No HIPAA / No BAA):** Universal MCP is **not** HIPAA-compliant, is **not** PCI-DSS certified for payment cardholder data, and **Lancaster Agentic LLC does not execute Business Associate Agreements (BAAs)** for the free Universal MCP service. Do **not** connect clinical EHRs or transmit Protected Health Information (PHI), patient medical records, payment card numbers, or Social Security numbers through Universal MCP.
 
 ---
 
-## How Endpoints Work
+## Browse All 120,607 Software Tools Across 22 Vertical Repositories (495 Shards)
 
-Universal MCP exposes two remote Streamable HTTP MCP patterns:
+Every single one of the **120,607** deduped software tools is partitioned cleanly across **22 vertical repositories** in fast-loading `40-80 KB` Markdown shards (zero truncation, 1-hop crawlable), plus the full machine-readable TSV at [`catalog/endpoints.tsv`](./catalog/endpoints.tsv):
 
-1. **Flagship Hub (`https://api.universalmcp.app/mcp`)**: Connect once to access all software linked to your Universal MCP workspace.
-2. **Per-Software Endpoints (`https://api.universalmcp.app/mcp/<slug>`)**: Connect a single dedicated software directly (for example, `https://api.universalmcp.app/mcp/givebutter` or `https://api.universalmcp.app/mcp/quickbooks`).
-
-Both endpoint modes speak standard Model Context Protocol (MCP) over Streamable HTTP and advertise RFC 9728 OAuth 2.0 / 2.1 Protected Resource Metadata automatically, so modern AI tools handle sign-in natively without manual token copying.
-
----
-
-## Quickstart Setup by AI Client
-
-### ChatGPT
-
-1. Open **ChatGPT** and go to **Settings -> Apps & Connectors -> Create** (Developer Mode or Custom Connector).
-2. Enter the server name (`Universal MCP` or your specific software name).
-3. Paste the remote MCP URL:
-   ```text
-   https://api.universalmcp.app/mcp
-   ```
-   *(Or a dedicated per-software URL such as `https://api.universalmcp.app/mcp/givebutter`.)*
-4. Select **OAuth** authentication and click **Create**, then sign in through your software's standard login screen.
-
-### Claude (Web & Desktop)
-
-1. Open **Claude** and go to **Settings -> Connectors -> Add custom connector**.
-2. Set the name to `Universal MCP` and paste the remote MCP URL:
-   ```text
-   https://api.universalmcp.app/mcp
-   ```
-3. Click **Add** and complete the OAuth 2.0 browser sign-in prompt.
-
-
-### Claude Code
-
-```bash
-claude mcp add --transport http universalmcp https://api.universalmcp.app/mcp
-```
-
-Or connect a single dedicated app:
-
-```bash
-claude mcp add --transport http givebutter https://api.universalmcp.app/mcp/givebutter
-```
-
-### Cursor
-
-Add the following to `~/.cursor/mcp.json` or `.cursor/mcp.json` in your project root (see [`examples/mcp.json`](./examples/mcp.json)):
-
-```json
-{
-  "mcpServers": {
-    "universalmcp": {
-      "url": "https://api.universalmcp.app/mcp"
-    }
-  }
-}
-```
-
-### VS Code (GitHub Copilot / MCP)
-
-Add the following to `.vscode/mcp.json`:
-
-```json
-{
-  "servers": {
-    "universalmcp": {
-      "type": "http",
-      "url": "https://api.universalmcp.app/mcp"
-    }
-  }
-}
-```
-
-### Windsurf
-
-Add the following to `~/.codeium/windsurf/mcp_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "universalmcp": {
-      "serverUrl": "https://api.universalmcp.app/mcp"
-    }
-  }
-}
-```
+| Vertical Repository | Software Tools | Shards | Featured Software |
+|---|---:|---:|---|
+| **[Accounting & ERP](https://github.com/LancasterAgentic/accounting-erp-mcp-servers)** | 22,669 | 91 | Odoo, Xero, FreshBooks, SAP S/4HANA |
+| **[Business Operations & Specialized Verticals](https://github.com/LancasterAgentic/business-operations-mcp-servers)** | 21,675 | 84 | WordPress, Microsoft Excel, Brave, Braze |
+| **[Marketing & Analytics](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers)** | 8,815 | 37 | Mailchimp, Klaviyo, SparkPost, Synthesia |
+| **[AI & Automation](https://github.com/LancasterAgentic/ai-automation-mcp-servers)** | 8,135 | 33 | DigiCert, Cisco PSIRT openVuln, Splashtop, Cognito Forms |
+| **[Manufacturing, Inventory & Automotive](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers)** | 7,972 | 34 | Cin7 Core, Cin7 Omni, DEAR Systems, Fishbowl Inventory |
+| **[DevOps & IT Security](https://github.com/LancasterAgentic/devops-security-mcp-servers)** | 7,600 | 31 | GitHub, Okta, MySQL, GitLab |
+| **[Healthcare & Practice Operations](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers)** | 7,429 | 31 | Epic EHR, Open Dental, PointClickCare, Office Ally |
+| **[E-Commerce & Retail](https://github.com/LancasterAgentic/ecommerce-mcp-servers)** | 6,993 | 29 | Shopify, Square, Big Cartel, Ning |
+| **[Legal & Compliance](https://github.com/LancasterAgentic/legal-compliance-mcp-servers)** | 4,994 | 21 | DocuSign, Osano, Abbyy, Wondershare PDFelement |
+| **[CRM & Sales](https://github.com/LancasterAgentic/crm-sales-mcp-servers)** | 4,782 | 19 | HubSpot, Salesforce, Pipedrive, Zoho CRM |
+| **[Construction & Real Estate](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers)** | 4,105 | 18 | Procore, AccuLynx, Buildertrend, Dotloop |
+| **[HR & Payroll](https://github.com/LancasterAgentic/hr-payroll-mcp-servers)** | 3,534 | 14 | Workday, BambooHR, Greenhouse, Lever |
+| **[Communications & Productivity](https://github.com/LancasterAgentic/communications-productivity-mcp-servers)** | 2,571 | 11 | Google Calendar, Google Drive, Google Sheets, Zoom |
+| **[Education & LMS](https://github.com/LancasterAgentic/education-lms-mcp-servers)** | 1,814 | 8 | Action Network, TeacherEase, Ngp Van, Instructure |
+| **[Hospitality & Events](https://github.com/LancasterAgentic/hospitality-events-mcp-servers)** | 1,554 | 7 | Toast POS, Setmore, Fillout, SimplyBook.me |
+| **[Finance & FinTech](https://github.com/LancasterAgentic/finance-fintech-mcp-servers)** | 1,403 | 6 | Stripe, Plaid, BILL, Ramp |
+| **[Customer Support & Success](https://github.com/LancasterAgentic/customer-support-mcp-servers)** | 1,048 | 5 | Zendesk, Intercom, Freshdesk, Front |
+| **[Data, Analytics & BI](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers)** | 951 | 4 | Tableau, Snowflake, MuleSoft, Zabbix |
+| **[Logistics & Supply Chain](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers)** | 944 | 4 | Samsara, ShipStation, Stamps.com, Transifex |
+| **[Field Service & Trades](https://github.com/LancasterAgentic/field-service-mcp-servers)** | 708 | 3 | ServiceTitan, Housecall Pro, Jobber, ForeFlight |
+| **[Project Management](https://github.com/LancasterAgentic/project-management-mcp-servers)** | 632 | 3 | Trello, Asana, Airtable, ClickUp |
+| **[Nonprofit & Civic](https://github.com/LancasterAgentic/nonprofit-mcp-servers)** | 279 | 2 | WildApricot, Donorbox, Zeffy, Givebutter |
 
 ---
 
-## Vertical Repository Network (21 Commercial Vertical Repos)
+## Top 30 Featured Software MCP Endpoints
 
-Our commercial software MCP catalog is organized by industry vertical into dedicated, fast-loading GitHub repositories (with micro-category tables inside `stacks/` so GitHub renders 100% of endpoints with zero truncation). Note: Universal MCP does **not** offer a HIPAA BAA and is **not** intended for clinical EHRs or Protected Health Information (PHI); only non-regulated commercial and operational workflows are supported.
-
-| Vertical Repository | Industry Focus | Tools | Featured Software |
-|---|---|---:|---|
-| [`LancasterAgentic/accounting-erp-mcp-servers`](https://github.com/LancasterAgentic/accounting-erp-mcp-servers) | Accounting & ERP | 905 | QuickBooks Online, Stripe, Xero, NetSuite, Sage Intacct |
-| [`LancasterAgentic/ai-automation-mcp-servers`](https://github.com/LancasterAgentic/ai-automation-mcp-servers) | AI & Automation | 1,841 | Tableau, Bubble, UPS, LangChain, Smartsheet |
-| [`LancasterAgentic/business-operations-mcp-servers`](https://github.com/LancasterAgentic/business-operations-mcp-servers) | Business Operations & Vertical SaaS | 341 | Coursera, TinyURL, Namecheap, Huntress, Dreamhost |
-| [`LancasterAgentic/communications-productivity-mcp-servers`](https://github.com/LancasterAgentic/communications-productivity-mcp-servers) | Communications & Productivity | 2,400 | Slack, Zoom, Microsoft Word, Microsoft Outlook, Cisco Webex Meetings |
-| [`LancasterAgentic/construction-real-estate-mcp-servers`](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers) | Construction & Real Estate | 186 | Buildium, Autodesk Construction Cloud, Guesty, Brightly (Asset Essentials), AppFolio Association Manager |
-| [`LancasterAgentic/crm-sales-mcp-servers`](https://github.com/LancasterAgentic/crm-sales-mcp-servers) | CRM & Sales | 1,615 | HubSpot, Mailchimp, Salesforce, Pipedrive, ActiveCampaign |
-| [`LancasterAgentic/customer-support-mcp-servers`](https://github.com/LancasterAgentic/customer-support-mcp-servers) | Customer Support & ITSM | 333 | Eventbrite, Zendesk, Freshdesk, Kayako, Crisp |
-| [`LancasterAgentic/data-analytics-bi-mcp-servers`](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers) | Data, Analytics & BI | 963 | Hotjar, MySQL, Meraki Dashboard, PostgreSQL, DVP Data |
-| [`LancasterAgentic/devops-security-mcp-servers`](https://github.com/LancasterAgentic/devops-security-mcp-servers) | DevOps, Cloud & Security | 1,943 | Okta, Fastly, Vanta, DigiCert, OpsGenie |
-| [`LancasterAgentic/ecommerce-mcp-servers`](https://github.com/LancasterAgentic/ecommerce-mcp-servers) | E-Commerce & Retail | 626 | Shopify, ShipHero, Katana Cloud Manufacturing, BigCommerce, ShipStation |
-| [`LancasterAgentic/education-lms-mcp-servers`](https://github.com/LancasterAgentic/education-lms-mcp-servers) | Education & LMS | 266 | Moodle, TalentLMS, KnowBe4, Connecteam, Blackbaud Education Management (ONScool / SIS) |
-| [`LancasterAgentic/field-service-mcp-servers`](https://github.com/LancasterAgentic/field-service-mcp-servers) | Field Service, Trades & Automotive | 395 | ServiceTitan, Procore, Jobber, Buildertrend, Housecall Pro |
-| [`LancasterAgentic/finance-fintech-mcp-servers`](https://github.com/LancasterAgentic/finance-fintech-mcp-servers) | Finance & FinTech (non-PCI operational workflows only) | 356 | Braintree, Authorize.net, Yandex, Razorpay, Wufoo |
-| [`LancasterAgentic/hospitality-events-mcp-servers`](https://github.com/LancasterAgentic/hospitality-events-mcp-servers) | Hospitality, Events & Leisure | 405 | Cvent, Mindbody, SevenRooms, Weezevent, Booking Experts |
-| [`LancasterAgentic/hr-payroll-mcp-servers`](https://github.com/LancasterAgentic/hr-payroll-mcp-servers) | HR & Recruiting (non-SSN/non-PHI operational workflows only) | 644 | Gusto, Canvas LMS, ADP Workforce Now, Lever, Paychex |
-| [`LancasterAgentic/legal-compliance-mcp-servers`](https://github.com/LancasterAgentic/legal-compliance-mcp-servers) | Legal & Compliance | 281 | PracticePanther, Smokeball, Filevine, Harvey, ZeroTier |
-| [`LancasterAgentic/logistics-supply-chain-mcp-servers`](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers) | Logistics, Freight & Fleet | 196 | DHL, Oracle Transportation Management (OTM), Innovative IES TMS, Swoogo, ForeFlight |
-| [`LancasterAgentic/manufacturing-inventory-mcp-servers`](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers) | Manufacturing, Inventory & Wholesale | 561 | Fishbowl Inventory, inFlow Inventory, Unleashed Software, Plex Smart Manufacturing Platform, ProShop ERP |
-| [`LancasterAgentic/marketing-analytics-mcp-servers`](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers) | Marketing & Growth | 1,533 | Teachable, Marketo, ConvertKit, Adobe Workfront, Linktree |
-| [`LancasterAgentic/nonprofit-mcp-servers`](https://github.com/LancasterAgentic/nonprofit-mcp-servers) | Nonprofit, Fundraising & Civic | 153 | Givebutter, Bloomerang, Donorbox, WildApricot, Little Green Light |
-| [`LancasterAgentic/project-management-mcp-servers`](https://github.com/LancasterAgentic/project-management-mcp-servers) | Project Management & Workspaces | 560 | Asana, Jira, Monday.com, OpenTable, Notion |
-| **Total (21 Commercial Vertical Repos)** | **Commercial Vertical Index** | **16,503** | **Free core tier (subject to fair-use limits & Terms)** |
-
-Looking to wrap a custom internal or private API? Use [`LancasterAgentic/openapi-to-mcp`](https://github.com/LancasterAgentic/openapi-to-mcp).
-
----
-
-## Featured Business App Setup Guides
-
-Browse all **16,893+ live business software guides** at [https://universalmcp.app](https://universalmcp.app). Below are 30 high-intent apps across major software categories, each with its live setup guide and dedicated remote MCP URL:
-
-| Category | Software | Dedicated MCP Endpoint | Live Setup Guide |
+| Software | Category | Remote MCP Endpoint | Setup Guide |
 |---|---|---|---|
-| **Nonprofit & Fundraising** | Givebutter | `https://api.universalmcp.app/mcp/givebutter` | [Givebutter MCP Guide](https://universalmcp.app/mcp/givebutter) |
-| **Nonprofit & Fundraising** | Classy (GoFundMe Pro) | `https://api.universalmcp.app/mcp/classy-gofundme-pro` | [Classy MCP Guide](https://universalmcp.app/mcp/classy-gofundme-pro) |
-| **Nonprofit & Fundraising** | Bloomerang | `https://api.universalmcp.app/mcp/bloomerang` | [Bloomerang MCP Guide](https://universalmcp.app/mcp/bloomerang) |
-| **Nonprofit & Fundraising** | Donorbox | `https://api.universalmcp.app/mcp/donorbox` | [Donorbox MCP Guide](https://universalmcp.app/mcp/donorbox) |
-| **CRM & Sales** | HubSpot | `https://api.universalmcp.app/mcp/hubspot` | [HubSpot MCP Guide](https://universalmcp.app/mcp/hubspot) |
-| **CRM & Sales** | Salesforce | `https://api.universalmcp.app/mcp/salesforce` | [Salesforce MCP Guide](https://universalmcp.app/mcp/salesforce) |
-| **CRM & Sales** | Pipedrive | `https://api.universalmcp.app/mcp/pipedrive` | [Pipedrive MCP Guide](https://universalmcp.app/mcp/pipedrive) |
-| **CRM & Sales** | Zoho CRM | `https://api.universalmcp.app/mcp/zoho-crm` | [Zoho CRM MCP Guide](https://universalmcp.app/mcp/zoho-crm) |
-| **Accounting & Finance** | QuickBooks Online | `https://api.universalmcp.app/mcp/quickbooks` | [QuickBooks Online MCP Guide](https://universalmcp.app/mcp/quickbooks) |
-| **Accounting & Finance** | Xero | `https://api.universalmcp.app/mcp/xero` | [Xero MCP Guide](https://universalmcp.app/mcp/xero) |
-| **Accounting & Finance** | NetSuite | `https://api.universalmcp.app/mcp/netsuite` | [NetSuite MCP Guide](https://universalmcp.app/mcp/netsuite) |
-| **Accounting & Finance** | FreshBooks | `https://api.universalmcp.app/mcp/freshbooks` | [FreshBooks MCP Guide](https://universalmcp.app/mcp/freshbooks) |
-| **Accounting & Finance** | Stripe | `https://api.universalmcp.app/mcp/stripe` | [Stripe MCP Guide](https://universalmcp.app/mcp/stripe) |
-| **Helpdesk & Support** | Zendesk | `https://api.universalmcp.app/mcp/zendesk` | [Zendesk MCP Guide](https://universalmcp.app/mcp/zendesk) |
-| **Helpdesk & Support** | Freshdesk | `https://api.universalmcp.app/mcp/freshdesk` | [Freshdesk MCP Guide](https://universalmcp.app/mcp/freshdesk) |
-| **Helpdesk & Support** | Helpshift | `https://api.universalmcp.app/mcp/helpshift` | [Helpshift MCP Guide](https://universalmcp.app/mcp/helpshift) |
-| **Helpdesk & Support** | Tawk.to | `https://api.universalmcp.app/mcp/tawk-to` | [Tawk.to MCP Guide](https://universalmcp.app/mcp/tawk-to) |
-| **Ecommerce & Retail** | Shopify | `https://api.universalmcp.app/mcp/shopify` | [Shopify MCP Guide](https://universalmcp.app/mcp/shopify) |
-| **Ecommerce & Retail** | BigCommerce | `https://api.universalmcp.app/mcp/bigcommerce` | [BigCommerce MCP Guide](https://universalmcp.app/mcp/bigcommerce) |
-| **Ecommerce & Retail** | Big Cartel | `https://api.universalmcp.app/mcp/big-cartel` | [Big Cartel MCP Guide](https://universalmcp.app/mcp/big-cartel) |
-| **Ecommerce & Retail** | Narvar | `https://api.universalmcp.app/mcp/narvar` | [Narvar MCP Guide](https://universalmcp.app/mcp/narvar) |
-| **Project Management** | Asana | `https://api.universalmcp.app/mcp/asana` | [Asana MCP Guide](https://universalmcp.app/mcp/asana) |
-| **Project Management** | Monday.com | `https://api.universalmcp.app/mcp/monday-com` | [Monday.com MCP Guide](https://universalmcp.app/mcp/monday-com) |
-| **Project Management** | Jira | `https://api.universalmcp.app/mcp/jira` | [Jira MCP Guide](https://universalmcp.app/mcp/jira) |
-| **Project Management** | Notion | `https://api.universalmcp.app/mcp/notion` | [Notion MCP Guide](https://universalmcp.app/mcp/notion) |
-| **Project Management** | Airtable | `https://api.universalmcp.app/mcp/airtable` | [Airtable MCP Guide](https://universalmcp.app/mcp/airtable) |
-| **HR & Payroll** | ADP Workforce Now | `https://api.universalmcp.app/mcp/adp-workforce-now` | [ADP Workforce Now MCP Guide](https://universalmcp.app/mcp/adp-workforce-now) |
-| **HR & Payroll** | Gusto | `https://api.universalmcp.app/mcp/gusto` | [Gusto MCP Guide](https://universalmcp.app/mcp/gusto) |
-| **DevTools & Security** | DigiCert | `https://api.universalmcp.app/mcp/digicert` | [DigiCert MCP Guide](https://universalmcp.app/mcp/digicert) |
-| **DevTools & Security** | Split (Harness) | `https://api.universalmcp.app/mcp/split-harness` | [Split (Harness) MCP Guide](https://universalmcp.app/mcp/split-harness) |
-| **DevTools & Security** | Osano | `https://api.universalmcp.app/mcp/osano` | [Osano MCP Guide](https://universalmcp.app/mcp/osano) |
+| [Google Calendar](https://universalmcp.app/mcp/google-calendar) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/google-calendar` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/google-calendar) |
+| [Google Drive](https://universalmcp.app/mcp/google-drive) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/google-drive` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/google-drive) |
+| [Google Sheets](https://universalmcp.app/mcp/google-sheets) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/google-sheets` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/google-sheets) |
+| [Zoom](https://universalmcp.app/mcp/zoom) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/zoom` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/zoom) |
+| [Shopify](https://universalmcp.app/mcp/shopify) | E-Commerce & Retail | `https://api.universalmcp.app/mcp/shopify` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/shopify) |
+| [GitHub](https://universalmcp.app/mcp/github) | DevOps & IT/Security | `https://api.universalmcp.app/mcp/github` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/github) |
+| [Dropbox](https://universalmcp.app/mcp/dropbox) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/dropbox` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/dropbox) |
+| [Stripe](https://universalmcp.app/mcp/stripe) | Finance, FinTech & Insurance | `https://api.universalmcp.app/mcp/stripe` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/stripe) |
+| [Gmail](https://universalmcp.app/mcp/gmail) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/gmail` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/gmail) |
+| [Zendesk](https://universalmcp.app/mcp/zendesk) | Customer Support & Success | `https://api.universalmcp.app/mcp/zendesk` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/zendesk) |
+| [HubSpot](https://universalmcp.app/mcp/hubspot) | CRM & Sales | `https://api.universalmcp.app/mcp/hubspot` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/hubspot) |
+| [Slack](https://universalmcp.app/mcp/slack) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/slack` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/slack) |
+| [Calendly](https://universalmcp.app/mcp/calendly) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/calendly` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/calendly) |
+| [Okta](https://universalmcp.app/mcp/okta) | DevOps & IT/Security | `https://api.universalmcp.app/mcp/okta` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/okta) |
+| [Box](https://universalmcp.app/mcp/box) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/box` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/box) |
+| [Mailchimp](https://universalmcp.app/mcp/mailchimp) | Marketing & Analytics | `https://api.universalmcp.app/mcp/mailchimp` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/mailchimp) |
+| [Figma](https://universalmcp.app/mcp/figma) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/figma` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/figma) |
+| [Odoo](https://universalmcp.app/mcp/odoo) | ERP & Accounting | `https://api.universalmcp.app/mcp/odoo` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/odoo) |
+| [Trello](https://universalmcp.app/mcp/trello) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/trello` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/trello) |
+| [MySQL](https://universalmcp.app/mcp/mysql) | DevOps & IT/Security | `https://api.universalmcp.app/mcp/mysql` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/mysql) |
+| [Asana](https://universalmcp.app/mcp/asana) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/asana` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/asana) |
+| [Salesforce](https://universalmcp.app/mcp/salesforce) | CRM & Sales | `https://api.universalmcp.app/mcp/salesforce` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/salesforce) |
+| [Tableau](https://universalmcp.app/mcp/tableau) | AI, Data & Automation | `https://api.universalmcp.app/mcp/tableau` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/tableau) |
+| [Klaviyo](https://universalmcp.app/mcp/klaviyo) | Marketing & Analytics | `https://api.universalmcp.app/mcp/klaviyo` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/klaviyo) |
+| [GitLab](https://universalmcp.app/mcp/gitlab) | DevOps & IT/Security | `https://api.universalmcp.app/mcp/gitlab` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/gitlab) |
+| [AWS](https://universalmcp.app/mcp/aws) | DevOps & IT/Security | `https://api.universalmcp.app/mcp/aws` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/aws) |
+| [Datadog](https://universalmcp.app/mcp/datadog) | DevOps & IT/Security | `https://api.universalmcp.app/mcp/datadog` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/datadog) |
+| [Intercom](https://universalmcp.app/mcp/intercom) | Customer Support & Success | `https://api.universalmcp.app/mcp/intercom` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/intercom) |
+| [Airtable](https://universalmcp.app/mcp/airtable) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/airtable` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/airtable) |
+| [Bitbucket](https://universalmcp.app/mcp/bitbucket) | DevOps & IT/Security | `https://api.universalmcp.app/mcp/bitbucket` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/bitbucket) |
 
-
-### Browse All 16,893 MCP Servers (A-Z Directory)
-
-Every single supported business app has its own dedicated remote MCP endpoint (`https://api.universalmcp.app/mcp/<slug>`) and live setup guide (`https://universalmcp.app/mcp/<slug>`), split into 35 fast-loading directory pages so GitHub renders 100% of rows with zero truncation:
-
-**[0-9](docs/directory/0-9.md) | [A](docs/directory/a-1.md) | [B](docs/directory/b-1.md) | [C](docs/directory/c-1.md) | [D](docs/directory/d.md) | [E](docs/directory/e.md) | [F](docs/directory/f.md) | [G](docs/directory/g.md) | [H](docs/directory/h.md) | [I](docs/directory/i.md) | [J](docs/directory/j.md) | [K](docs/directory/k.md) | [L](docs/directory/l.md) | [M](docs/directory/m-1.md) | [N](docs/directory/n.md) | [O](docs/directory/o.md) | [P](docs/directory/p-1.md) | [Q](docs/directory/q.md) | [R](docs/directory/r.md) | [S](docs/directory/s-1.md) | [T](docs/directory/t-1.md) | [U](docs/directory/u.md) | [V](docs/directory/v.md) | [W](docs/directory/w.md) | [X](docs/directory/x.md) | [Y](docs/directory/y.md) | [Z](docs/directory/z.md)**
-
-- **Full A-Z Directory & Category Index:** [`docs/directory/README.md`](./docs/directory/README.md)
-- **AI Crawler Index (`llms.txt`):** [`llms.txt`](./llms.txt)
-- **Complete 1-Fetch Endpoint List (`llms-full.txt`):** [`llms-full.txt`](./llms-full.txt)
-- **Machine-Readable TSV (`16,893` rows):** [`catalog/endpoints.tsv`](./catalog/endpoints.tsv)
+See [`catalog/README.md`](./catalog/README.md) for the Top 100 index and [`catalog/endpoints.tsv`](./catalog/endpoints.tsv) for all **120,607** rows.
 
 ---
 
-## Security, Permissions & Pricing
+## Open Datasets & Mirrors
 
-- **Zero stored business records:** Universal MCP acts as a stateless pass-through connector. Your passwords and API keys stay sealed in your workspace vault, never appear in AI chat threads, and business records are never stored at rest or used to train AI models.
-- **Per-person, per-area permissions & 1-click View Only lock:** Workspace owners control **Off**, **Read**, or **Write** permissions per teammate and per software area (such as Customers, Invoices, Orders, or Inventory). Invited teammates start with access **Off** until an admin grants specific areas, and workspace owners can lock any connection or teammate to **View Only** (read-only) or disconnect any software in one click. Every action is logged in a timestamped activity timeline.
-- **No HIPAA / No BAA:** Universal MCP is **not** HIPAA-compliant, is **not** PCI-DSS certified for cardholder data, and **Lancaster Agentic LLC does not sign Business Associate Agreements (BAAs)** for the free Universal MCP service. Do not connect clinical EHRs or transmit PHI, payment card numbers, or SSNs.
-- **Pricing:** **Free forever** core tier for individuals and teams, with unlimited connected software, shared company connections, per-user/per-area permissions, activity history, 1-click disconnect, and no credit card required (subject to reasonable technical fair-use limits and our [Terms of Service](https://universalmcp.app/terms)).
-
----
-
-## Links & Legal
-
-- **Homepage:** [https://universalmcp.app](https://universalmcp.app)
-- **Security Architecture:** [https://universalmcp.app/security](https://universalmcp.app/security)
+- **Hugging Face Dataset:** [huggingface.co/datasets/universalmcp/mcp-servers](https://huggingface.co/datasets/universalmcp/mcp-servers)
+- **Kaggle Dataset:** [kaggle.com/datasets/alexmyers123/universal-mcp-16893-servers](https://www.kaggle.com/datasets/alexmyers123/universal-mcp-16893-servers)
+- **AI Crawler Index:** [`llms.txt`](./llms.txt) | [`llms-full.txt`](./llms-full.txt)
 - **Official MCP Registry:** [app.universalmcp/hub](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
-- **Glama Connector Listing:** [glama.ai/mcp/connectors/app.universalmcp/hub](https://glama.ai/mcp/connectors/app.universalmcp/hub)
-- **Privacy Policy:** [https://universalmcp.app/privacy](https://universalmcp.app/privacy)
-- **Terms of Service:** [https://universalmcp.app/terms](https://universalmcp.app/terms)
-- **Data Processing Addendum (DPA):** [https://universalmcp.app/dpa](https://universalmcp.app/dpa)
-- **Subprocessors:** [https://universalmcp.app/subprocessors](https://universalmcp.app/subprocessors)
-- **Acceptable Use Policy:** [https://universalmcp.app/aup](https://universalmcp.app/aup)
-- **Security Contact (RFC 9116):** [https://universalmcp.app/.well-known/security.txt](https://universalmcp.app/.well-known/security.txt)
-- **Contact:** `support@lancasteragentic.com` (privacy/DPA: `privacy@lancasteragentic.com`, legal/trademark takedowns: `legal@lancasteragentic.com`)
-
-### Non-Affiliation & License Scope
-
-Universal MCP is an independent interoperability service operated by **Lancaster Agentic LLC** (`2021 Synergy Ln, Sarasota, FL 34240, USA`) and is not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, The Linux Foundation / LF Projects, LLC, or any listed software vendor. **Model Context Protocol®** is a registered trademark of LF Projects, LLC. All third-party product names and trademarks belong to their respective owners.
-
-The [MIT License](./LICENSE) in this repository applies solely to the documentation and example configuration files in this repository and does not grant rights to the hosted Universal MCP service or any Lancaster Agentic LLC or third-party trademarks.
