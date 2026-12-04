@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "universal-mcp": {
+      "type": "http",
+      "url": "https://api.universalmcp.app/mcp"
+    },
+    "universal-mcp-directory": {
+      "type": "http",
+      "url": "https://universalmcp.app/mcp/directory"
+    }
+  }
+}

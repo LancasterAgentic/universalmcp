@@ -1,5 +1,9 @@
 # Universal MCP
 
+<!-- START:LANG_BAR -->
+> 🌐 **Languages:** **English** · [Español](https://github.com/LancasterAgentic/universalmcp/blob/main/README-es.md) · [Deutsch](https://github.com/LancasterAgentic/universalmcp/blob/main/README-de.md) · [Português (BR)](https://github.com/LancasterAgentic/universalmcp/blob/main/README-pt_BR.md) · [Français](https://github.com/LancasterAgentic/universalmcp/blob/main/README-fr.md) · [日本語](https://github.com/LancasterAgentic/universalmcp/blob/main/README-ja.md)
+<!-- END:LANG_BAR -->
+
 [![Universal MCP connector](https://glama.ai/mcp/connectors/app.universalmcp/hub/badges/score.svg)](https://glama.ai/mcp/connectors/app.universalmcp/hub)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-app.universalmcp%2Fhub-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
 [![Pricing: 100% Free](https://img.shields.io/badge/Pricing-100%25%20Free-16a34a)](https://universalmcp.app)
@@ -20,6 +24,48 @@ Universal MCP gives your AI assistant live, permission-controlled access to your
 - **Operator:** **[Lancaster Agentic LLC](https://lancasteragentic.com/)** (`2021 Synergy Ln, Sarasota, FL 34240, USA`; `support@lancasteragentic.com`)
 
 > **Important Compliance Notice (No HIPAA / No BAA):** Universal MCP is **not** HIPAA-compliant, is **not** PCI-DSS certified for payment cardholder data, and **Lancaster Agentic LLC does not execute Business Associate Agreements (BAAs)** for the free Universal MCP service. Do **not** connect clinical EHRs or transmit Protected Health Information (PHI), patient medical records, payment card numbers, or Social Security numbers through Universal MCP.
+
+---
+
+<!-- START:PHASE12_EXPANSION -->
+## Popular Hyper-Specific Business Sub-Category Guides (226 Live Niche Hubs)
+
+Every vertical repository includes dedicated semantic `/blob/main/industries/<niche>-mcp-servers.md` guides backed by real matching tools, buyer prompts, read-only safety notes, and copy-paste MCP configs — also published as an MIT open-source static docs mirror at **[https://lancasteragentic.github.io/](https://lancasteragentic.github.io/)**:
+
+| Business Sub-Category | Vertical Repo | Matching Tools | GitHub Guide | HTML Docs |
+|---|---|---:|---|---|
+| **HVAC, Plumbing & Mechanical Contractors** | [Field Service & Trades](https://github.com/LancasterAgentic/field-service-mcp-servers) | 162 | [Read Guide](https://github.com/LancasterAgentic/field-service-mcp-servers/blob/main/industries/hvac-plumbing-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/field-service/hvac-plumbing/) |
+| **Roofing Contractors & Exterior Trades** | [Field Service & Trades](https://github.com/LancasterAgentic/field-service-mcp-servers) | 133 | [Read Guide](https://github.com/LancasterAgentic/field-service-mcp-servers/blob/main/industries/roofing-contractors-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/field-service/roofing-contractors/) |
+| **Dental Practice Operations & Scheduling** | [Healthcare & Practice Operations](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers) | 375 | [Read Guide](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers/blob/main/industries/dental-practice-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/healthcare/dental-practice/) |
+| **Veterinary Clinics & Animal Hospitals** | [Healthcare & Practice Operations](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers) | 1,687 | [Read Guide](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers/blob/main/industries/veterinary-clinics-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/healthcare/veterinary-clinics/) |
+| **Construction ERP, Job Costing & GC Platforms** | [Construction & Real Estate](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers) | 1,248 | [Read Guide](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers/blob/main/industries/construction-erp-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/construction-real-estate/construction-erp/) |
+| **Residential & Multifamily Property Management** | [Construction & Real Estate](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers) | 596 | [Read Guide](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers/blob/main/industries/property-management-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/construction-real-estate/property-management/) |
+| **Freight Brokerage & Transportation Management (TMS)** | [Logistics & Supply Chain](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers) | 263 | [Read Guide](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers/blob/main/industries/freight-tms-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/logistics/freight-tms/) |
+| **Warehouse Management (WMS) & Inventory Control** | [Logistics & Supply Chain](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers) | 737 | [Read Guide](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers/blob/main/industries/warehouse-wms-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/logistics/warehouse-wms/) |
+| **Small Business Bookkeeping & Cloud Accounting** | [Accounting & ERP](https://github.com/LancasterAgentic/accounting-erp-mcp-servers) | 2,795 | [Read Guide](https://github.com/LancasterAgentic/accounting-erp-mcp-servers/blob/main/industries/small-business-bookkeeping-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/accounting-erp/small-business-bookkeeping/) |
+| **Tax, CPA Firms & Practice Management** | [Accounting & ERP](https://github.com/LancasterAgentic/accounting-erp-mcp-servers) | 1,034 | [Read Guide](https://github.com/LancasterAgentic/accounting-erp-mcp-servers/blob/main/industries/tax-cpa-firms-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/accounting-erp/tax-cpa-firms/) |
+| **Restaurant POS, Kitchen & Food Service** | [Hospitality, Food & Events](https://github.com/LancasterAgentic/hospitality-events-mcp-servers) | 553 | [Read Guide](https://github.com/LancasterAgentic/hospitality-events-mcp-servers/blob/main/industries/restaurant-pos-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/hospitality-events/restaurant-pos/) |
+| **Hotel PMS, Resorts & Lodging Operations** | [Hospitality, Food & Events](https://github.com/LancasterAgentic/hospitality-events-mcp-servers) | 565 | [Read Guide](https://github.com/LancasterAgentic/hospitality-events-mcp-servers/blob/main/industries/hotel-pms-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/hospitality-events/hotel-pms/) |
+| **Law Firm Practice & Case Management** | [Legal & Compliance](https://github.com/LancasterAgentic/legal-compliance-mcp-servers) | 893 | [Read Guide](https://github.com/LancasterAgentic/legal-compliance-mcp-servers/blob/main/industries/legal-case-management-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/legal-compliance/legal-case-management/) |
+| **Church Management (ChMS) & Ministry Giving** | [Nonprofit & Fundraising](https://github.com/LancasterAgentic/nonprofit-mcp-servers) | 171 | [Read Guide](https://github.com/LancasterAgentic/nonprofit-mcp-servers/blob/main/industries/church-management-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/nonprofit/church-management/) |
+| **Manufacturing MRP, BOMs & Production Planning** | [Manufacturing, Inventory & Automotive](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers) | 845 | [Read Guide](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers/blob/main/industries/manufacturing-mrp-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/manufacturing-inventory/manufacturing-mrp/) |
+| **Auto Repair Shops, Tire & Collision** | [Field Service & Trades](https://github.com/LancasterAgentic/field-service-mcp-servers) | 204 | [Read Guide](https://github.com/LancasterAgentic/field-service-mcp-servers/blob/main/industries/auto-repair-shops-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/field-service/auto-repair-shops/) |
+| **B2B Sales CRM & Pipeline Management** | [CRM & Sales](https://github.com/LancasterAgentic/crm-sales-mcp-servers) | 4,223 | [Read Guide](https://github.com/LancasterAgentic/crm-sales-mcp-servers/blob/main/industries/b2b-sales-crm-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/crm-sales/b2b-sales-crm/) |
+| **Online Storefronts & DTC E-Commerce Platforms** | [E-Commerce & Retail](https://github.com/LancasterAgentic/ecommerce-mcp-servers) | 2,222 | [Read Guide](https://github.com/LancasterAgentic/ecommerce-mcp-servers/blob/main/industries/online-storefronts-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/ecommerce/online-storefronts/) |
+| **Payroll Processing & Tax Filing** | [HR & Payroll](https://github.com/LancasterAgentic/hr-payroll-mcp-servers) | 620 | [Read Guide](https://github.com/LancasterAgentic/hr-payroll-mcp-servers/blob/main/industries/payroll-tax-filing-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/hr-payroll/payroll-tax-filing/) |
+| **Helpdesk & Omnichannel Support Ticketing** | [Customer Support & Success](https://github.com/LancasterAgentic/customer-support-mcp-servers) | 516 | [Read Guide](https://github.com/LancasterAgentic/customer-support-mcp-servers/blob/main/industries/helpdesk-ticketing-mcp-servers.md) | [Docs Mirror](https://lancasteragentic.github.io/customer-support/helpdesk-ticketing/) |
+
+## Native IDE Plugin Manifests & Machine-Readable Discovery
+
+| Client / Standard | File in This Repository | Purpose |
+|---|---|---|
+| **Cursor Plugin** | [`.cursor-plugin/marketplace.json`](https://github.com/LancasterAgentic/universalmcp/blob/main/.cursor-plugin/marketplace.json) & [`.cursor/rules/universal-mcp.mdc`](https://github.com/LancasterAgentic/universalmcp/blob/main/.cursor/rules/universal-mcp.mdc) | Native Cursor plugin metadata + MCP safety rules |
+| **Claude Code Plugin** | [`.claude-plugin/plugin.json`](https://github.com/LancasterAgentic/universalmcp/blob/main/.claude-plugin/plugin.json) | Native Claude Code Streamable HTTP MCP plugin config |
+| **VS Code MCP** | [`vscode-mcp.json`](https://github.com/LancasterAgentic/universalmcp/blob/main/vscode-mcp.json) | Drop-in `.vscode/mcp.json` configuration |
+| **MCP Server Card** | [`server-card.json`](https://github.com/LancasterAgentic/universalmcp/blob/main/server-card.json) | Mirror of `https://universalmcp.app/.well-known/mcp/server-card.json` |
+| **LLM Discovery** | [`llms.txt`](https://github.com/LancasterAgentic/universalmcp/blob/main/llms.txt) & [`catalog/endpoints.tsv`](https://github.com/LancasterAgentic/universalmcp/blob/main/catalog/endpoints.tsv) | Machine-readable index of all 167,877 endpoints |
+| **Open-Source Docs Mirror** | [https://lancasteragentic.github.io/](https://lancasteragentic.github.io/) | MIT static HTML mirror + `sitemap.xml` covering all 22 verticals & 226 niches |
+<!-- END:PHASE12_EXPANSION -->
 
 ---
 
