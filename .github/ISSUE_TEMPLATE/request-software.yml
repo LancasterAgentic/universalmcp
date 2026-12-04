@@ -1,0 +1,111 @@
+name: Request Software / Missing Connector
+description: Don't see your business software or need a new MCP connector? Request it here — we verify and add it free.
+title: "[Software Request]: "
+labels: ["software-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for requesting a new integration for **Universal MCP** ([universalmcp.app](https://universalmcp.app))!
+        Fill out the details below so our team can verify the software's API / connection path and add it free.
+
+  - type: input
+    id: software-name
+    attributes:
+      label: Software / Vendor Name
+      description: Official product name (e.g., ServiceTitan, Open Dental, Rose Rocket, QuickBooks Online)
+      placeholder: e.g., ServiceTitan
+    validations:
+      required: true
+
+  - type: input
+    id: vendor-url
+    attributes:
+      label: Official Vendor Website
+      description: Main homepage URL for the software
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Business Software Category
+      description: Choose the vertical that best matches this software
+      options:
+        - ERP & Accounting
+        - CRM & Sales
+        - Field Service & Trades (HVAC, Plumbing, Electrical, Roofing)
+        - Construction & Real Estate / Property Management
+        - Healthcare, Dental & Clinical
+        - Logistics, Freight TMS & Fleet
+        - E-Commerce, Retail & Inventory / MRP
+        - Manufacturing & Supply Chain
+        - Customer Support & Success
+        - Nonprofit, Fundraising & Civic
+        - HR, Payroll & Recruiting
+        - DevOps, IT & Security
+        - Marketing & Analytics
+        - Finance, FinTech & Insurance
+        - Legal & Compliance
+        - Hospitality, Restaurant POS & Events
+        - Education & LMS
+        - Collaboration & Project Management
+        - AI, Data & Automation
+        - Automotive & Equipment
+        - Other B2B Software
+    validations:
+      required: true
+
+  - type: input
+    id: api-docs-url
+    attributes:
+      label: Official API / OpenAPI / Developer Docs URL (if known)
+      description: Link to REST API docs, OpenAPI/Swagger spec, or official MCP docs (leave blank if it is closed/on-premise)
+      placeholder: https://developer.example.com/docs
+
+  - type: dropdown
+    id: auth-type
+    attributes:
+      label: Connection / Authentication Type (if known)
+      options:
+        - Not sure
+        - OAuth 2.0
+        - API Key / Personal Access Token
+        - Basic Auth / Username & Password
+        - On-Premise / Direct Database
+        - Closed / No Public API (Concierge / Export)
+
+  - type: dropdown
+    id: access-mode
+    attributes:
+      label: Desired Access Mode
+      description: Universal MCP connects Read-Only by default for maximum safety
+      options:
+        - Read-Only (reporting, audits, search, summaries — safest default)
+        - Read + Draft/Write (creating drafts, updating records with confirmation)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: ai-clients
+    attributes:
+      label: Which AI Clients Do You Use?
+      options:
+        - label: Claude (Web / Desktop Custom Connectors)
+        - label: Claude Code
+        - label: ChatGPT (Connectors / MCP)
+        - label: Cursor
+        - label: VS Code / Windsurf / Antigravity
+        - label: Gemini / Other MCP Client
+
+  - type: textarea
+    id: use-cases
+    attributes:
+      label: Top 2–3 Prompts or Workflows You Want to Run
+      description: Tell us what questions you want your AI assistant to answer using this software
+      placeholder: |
+        1. Show all open estimates over $2,500 from the last 14 days
+        2. Summarize overdue invoices by customer aging bucket
+    validations:
+      required: true
