@@ -4,13 +4,13 @@
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-app.universalmcp%2Fhub-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
 [![Pricing: 100% Free](https://img.shields.io/badge/Pricing-100%25%20Free-16a34a)](https://universalmcp.app)
 [![npm @universalmcp/mcp](https://img.shields.io/npm/v/@universalmcp/mcp)](https://www.npmjs.com/package/@universalmcp/mcp)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/LancasterAgentic/universalmcp/blob/main/LICENSE)
 
-**Connect ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 120,607 clean, deduped business software tools over stateless remote Streamable HTTP MCP.**
+**Connect ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 167,877 clean, deduped business software tools over stateless remote Streamable HTTP MCP.**
 
 Universal MCP gives your AI assistant live, permission-controlled access to your CRM, accounting, ERP, fundraising, helpdesk, ecommerce, project management, HR, and DevOps software in under 60 seconds, with no local runtime to install and zero stored business records.
 
-- **Website & Live Directory (120,607 Tools):** [https://universalmcp.app](https://universalmcp.app)
+- **Website & Live Directory (167,877 Tools):** [https://universalmcp.app](https://universalmcp.app)
 - **Flagship Hub Endpoint (Streamable HTTP):** `https://api.universalmcp.app/mcp`
 - **Dedicated Per-Software Endpoints:** `https://api.universalmcp.app/mcp/<slug>`
 - **Public Directory Search MCP (No Login):** `https://universalmcp.app/mcp/directory`
@@ -23,34 +23,34 @@ Universal MCP gives your AI assistant live, permission-controlled access to your
 
 ---
 
-## Browse All 120,607 Software Tools Across 22 Vertical Repositories (495 Shards)
+## Browse All 167,877 Software Tools Across 22 Vertical Repositories (694 Shards)
 
-Every single one of the **120,607** deduped software tools is partitioned cleanly across **22 vertical repositories** in fast-loading `40-80 KB` Markdown shards (zero truncation, 1-hop crawlable), plus the full machine-readable TSV at [`catalog/endpoints.tsv`](./catalog/endpoints.tsv):
+Every single one of the **167,877** deduped software tools is partitioned cleanly across **22 vertical repositories** in fast-loading `40-80 KB` Markdown shards (zero truncation, 1-hop crawlable via `/blob/main/` links), plus the full machine-readable TSV at [`catalog/endpoints.tsv`](https://github.com/LancasterAgentic/universalmcp/blob/main/catalog/endpoints.tsv):
 
 | Vertical Repository | Software Tools | Shards | Featured Software |
 |---|---:|---:|---|
-| **[Accounting & ERP](https://github.com/LancasterAgentic/accounting-erp-mcp-servers)** | 22,669 | 91 | Odoo, Xero, FreshBooks, SAP S/4HANA |
-| **[Business Operations & Specialized Verticals](https://github.com/LancasterAgentic/business-operations-mcp-servers)** | 21,675 | 84 | WordPress, Microsoft Excel, Brave, Braze |
-| **[Marketing & Analytics](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers)** | 8,815 | 37 | Mailchimp, Klaviyo, SparkPost, Synthesia |
-| **[AI & Automation](https://github.com/LancasterAgentic/ai-automation-mcp-servers)** | 8,135 | 33 | DigiCert, Cisco PSIRT openVuln, Splashtop, Cognito Forms |
-| **[Manufacturing, Inventory & Automotive](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers)** | 7,972 | 34 | Cin7 Core, Cin7 Omni, DEAR Systems, Fishbowl Inventory |
-| **[DevOps & IT Security](https://github.com/LancasterAgentic/devops-security-mcp-servers)** | 7,600 | 31 | GitHub, Okta, MySQL, GitLab |
-| **[Healthcare & Practice Operations](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers)** | 7,429 | 31 | Epic EHR, Open Dental, PointClickCare, Office Ally |
-| **[E-Commerce & Retail](https://github.com/LancasterAgentic/ecommerce-mcp-servers)** | 6,993 | 29 | Shopify, Square, Big Cartel, Ning |
-| **[Legal & Compliance](https://github.com/LancasterAgentic/legal-compliance-mcp-servers)** | 4,994 | 21 | DocuSign, Osano, Abbyy, Wondershare PDFelement |
-| **[CRM & Sales](https://github.com/LancasterAgentic/crm-sales-mcp-servers)** | 4,782 | 19 | HubSpot, Salesforce, Pipedrive, Zoho CRM |
-| **[Construction & Real Estate](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers)** | 4,105 | 18 | Procore, AccuLynx, Buildertrend, Dotloop |
-| **[HR & Payroll](https://github.com/LancasterAgentic/hr-payroll-mcp-servers)** | 3,534 | 14 | Workday, BambooHR, Greenhouse, Lever |
-| **[Communications & Productivity](https://github.com/LancasterAgentic/communications-productivity-mcp-servers)** | 2,571 | 11 | Google Calendar, Google Drive, Google Sheets, Zoom |
-| **[Education & LMS](https://github.com/LancasterAgentic/education-lms-mcp-servers)** | 1,814 | 8 | Action Network, TeacherEase, Ngp Van, Instructure |
-| **[Hospitality & Events](https://github.com/LancasterAgentic/hospitality-events-mcp-servers)** | 1,554 | 7 | Toast POS, Setmore, Fillout, SimplyBook.me |
-| **[Finance & FinTech](https://github.com/LancasterAgentic/finance-fintech-mcp-servers)** | 1,403 | 6 | Stripe, Plaid, BILL, Ramp |
-| **[Customer Support & Success](https://github.com/LancasterAgentic/customer-support-mcp-servers)** | 1,048 | 5 | Zendesk, Intercom, Freshdesk, Front |
-| **[Data, Analytics & BI](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers)** | 951 | 4 | Tableau, Snowflake, MuleSoft, Zabbix |
-| **[Logistics & Supply Chain](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers)** | 944 | 4 | Samsara, ShipStation, Stamps.com, Transifex |
-| **[Field Service & Trades](https://github.com/LancasterAgentic/field-service-mcp-servers)** | 708 | 3 | ServiceTitan, Housecall Pro, Jobber, ForeFlight |
-| **[Project Management](https://github.com/LancasterAgentic/project-management-mcp-servers)** | 632 | 3 | Trello, Asana, Airtable, ClickUp |
-| **[Nonprofit & Civic](https://github.com/LancasterAgentic/nonprofit-mcp-servers)** | 279 | 2 | WildApricot, Donorbox, Zeffy, Givebutter |
+| **[Accounting & ERP](https://github.com/LancasterAgentic/accounting-erp-mcp-servers)** | 32,464 | [132 Shards](https://github.com/LancasterAgentic/accounting-erp-mcp-servers/blob/main/stacks/part-001.md) | Odoo, Xero, FreshBooks, SAP S/4HANA |
+| **[Business Operations & Specialized Verticals](https://github.com/LancasterAgentic/business-operations-mcp-servers)** | 30,047 | [118 Shards](https://github.com/LancasterAgentic/business-operations-mcp-servers/blob/main/stacks/part-001.md) | WordPress, Microsoft Excel, Brave, Braze |
+| **[AI & Automation](https://github.com/LancasterAgentic/ai-automation-mcp-servers)** | 12,765 | [53 Shards](https://github.com/LancasterAgentic/ai-automation-mcp-servers/blob/main/stacks/part-001.md) | DigiCert, Cisco PSIRT openVuln, Splashtop, Cognito Forms |
+| **[Manufacturing, Inventory & Automotive](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers)** | 11,239 | [48 Shards](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers/blob/main/stacks/part-001.md) | Cin7 Core, Cin7 Omni, DEAR Systems, Fishbowl Inventory |
+| **[Healthcare & Practice Operations](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers)** | 11,084 | [46 Shards](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers/blob/main/stacks/part-001.md) | Epic EHR, Open Dental, PointClickCare, Office Ally |
+| **[DevOps & IT Security](https://github.com/LancasterAgentic/devops-security-mcp-servers)** | 11,067 | [46 Shards](https://github.com/LancasterAgentic/devops-security-mcp-servers/blob/main/stacks/part-001.md) | GitHub, Okta, MySQL, GitLab |
+| **[Marketing & Analytics](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers)** | 10,932 | [46 Shards](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers/blob/main/stacks/part-001.md) | Mailchimp, Klaviyo, SparkPost, Synthesia |
+| **[E-Commerce & Retail](https://github.com/LancasterAgentic/ecommerce-mcp-servers)** | 9,284 | [38 Shards](https://github.com/LancasterAgentic/ecommerce-mcp-servers/blob/main/stacks/part-001.md) | Shopify, Square, Big Cartel, Ning |
+| **[Legal & Compliance](https://github.com/LancasterAgentic/legal-compliance-mcp-servers)** | 6,673 | [28 Shards](https://github.com/LancasterAgentic/legal-compliance-mcp-servers/blob/main/stacks/part-001.md) | DocuSign, Osano, Abbyy, Wondershare PDFelement |
+| **[CRM & Sales](https://github.com/LancasterAgentic/crm-sales-mcp-servers)** | 6,422 | [26 Shards](https://github.com/LancasterAgentic/crm-sales-mcp-servers/blob/main/stacks/part-001.md) | HubSpot, Salesforce, Pipedrive, Zoho CRM |
+| **[Construction & Real Estate](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers)** | 5,343 | [23 Shards](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers/blob/main/stacks/part-001.md) | Procore, AccuLynx, Buildertrend, Dotloop |
+| **[HR & Payroll](https://github.com/LancasterAgentic/hr-payroll-mcp-servers)** | 4,788 | [19 Shards](https://github.com/LancasterAgentic/hr-payroll-mcp-servers/blob/main/stacks/part-001.md) | Workday, BambooHR, Greenhouse, Lever |
+| **[Communications & Productivity](https://github.com/LancasterAgentic/communications-productivity-mcp-servers)** | 3,276 | [14 Shards](https://github.com/LancasterAgentic/communications-productivity-mcp-servers/blob/main/stacks/part-001.md) | Google Calendar, Google Drive, Google Sheets, Zoom |
+| **[Education & LMS](https://github.com/LancasterAgentic/education-lms-mcp-servers)** | 2,932 | [13 Shards](https://github.com/LancasterAgentic/education-lms-mcp-servers/blob/main/stacks/part-001.md) | Action Network, TeacherEase, Ngp Van, Instructure |
+| **[Hospitality & Events](https://github.com/LancasterAgentic/hospitality-events-mcp-servers)** | 1,910 | [8 Shards](https://github.com/LancasterAgentic/hospitality-events-mcp-servers/blob/main/stacks/part-001.md) | Toast POS, Setmore, Fillout, SimplyBook.me |
+| **[Finance & FinTech](https://github.com/LancasterAgentic/finance-fintech-mcp-servers)** | 1,884 | [9 Shards](https://github.com/LancasterAgentic/finance-fintech-mcp-servers/blob/main/stacks/part-001.md) | Stripe, Plaid, BILL, Ramp |
+| **[Data, Analytics & BI](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers)** | 1,364 | [6 Shards](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers/blob/main/stacks/part-001.md) | Tableau, Snowflake, MuleSoft, Zabbix |
+| **[Customer Support & Success](https://github.com/LancasterAgentic/customer-support-mcp-servers)** | 1,297 | [6 Shards](https://github.com/LancasterAgentic/customer-support-mcp-servers/blob/main/stacks/part-001.md) | Zendesk, Intercom, Freshdesk, Front |
+| **[Logistics & Supply Chain](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers)** | 1,174 | [5 Shards](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers/blob/main/stacks/part-001.md) | Samsara, ShipStation, Stamps.com, Transifex |
+| **[Field Service & Trades](https://github.com/LancasterAgentic/field-service-mcp-servers)** | 791 | [4 Shards](https://github.com/LancasterAgentic/field-service-mcp-servers/blob/main/stacks/part-001.md) | ServiceTitan, Housecall Pro, Jobber, ForeFlight |
+| **[Project Management](https://github.com/LancasterAgentic/project-management-mcp-servers)** | 751 | [4 Shards](https://github.com/LancasterAgentic/project-management-mcp-servers/blob/main/stacks/part-001.md) | Trello, Asana, Airtable, ClickUp |
+| **[Nonprofit & Civic](https://github.com/LancasterAgentic/nonprofit-mcp-servers)** | 390 | [2 Shards](https://github.com/LancasterAgentic/nonprofit-mcp-servers/blob/main/stacks/part-001.md) | WildApricot, Donorbox, Zeffy, Givebutter |
 
 ---
 
@@ -89,7 +89,7 @@ Every single one of the **120,607** deduped software tools is partitioned cleanl
 | [Airtable](https://universalmcp.app/mcp/airtable) | Collaboration & Productivity | `https://api.universalmcp.app/mcp/airtable` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/airtable) |
 | [Bitbucket](https://universalmcp.app/mcp/bitbucket) | DevOps & IT/Security | `https://api.universalmcp.app/mcp/bitbucket` | [Connect to ChatGPT & Claude](https://universalmcp.app/mcp/bitbucket) |
 
-See [`catalog/README.md`](./catalog/README.md) for the Top 100 index and [`catalog/endpoints.tsv`](./catalog/endpoints.tsv) for all **120,607** rows.
+See [`catalog/README.md`](https://github.com/LancasterAgentic/universalmcp/blob/main/catalog/README.md) for the Top 100 index and [`catalog/endpoints.tsv`](https://github.com/LancasterAgentic/universalmcp/blob/main/catalog/endpoints.tsv) for all **167,877** rows.
 
 ---
 
@@ -97,5 +97,5 @@ See [`catalog/README.md`](./catalog/README.md) for the Top 100 index and [`catal
 
 - **Hugging Face Dataset:** [huggingface.co/datasets/universalmcp/mcp-servers](https://huggingface.co/datasets/universalmcp/mcp-servers)
 - **Kaggle Dataset:** [kaggle.com/datasets/alexmyers123/universal-mcp-16893-servers](https://www.kaggle.com/datasets/alexmyers123/universal-mcp-16893-servers)
-- **AI Crawler Index:** [`llms.txt`](./llms.txt) | [`llms-full.txt`](./llms-full.txt)
+- **AI Crawler Index:** [`llms.txt`](https://github.com/LancasterAgentic/universalmcp/blob/main/llms.txt) | [`llms-full.txt`](https://github.com/LancasterAgentic/universalmcp/blob/main/llms-full.txt)
 - **Official MCP Registry:** [app.universalmcp/hub](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)

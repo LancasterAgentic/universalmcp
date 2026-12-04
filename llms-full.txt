@@ -1,40 +1,40 @@
 # Universal MCP
 
-> Stateless remote Streamable HTTP MCP hub connecting ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 120,607 clean, deduped software tools with OAuth 2.0 / 2.1 Dynamic Discovery. 100% Free for individuals and teams. Zero business records stored at rest (API keys and OAuth tokens are envelope-encrypted in vault). Operated by Lancaster Agentic LLC.
+> Stateless remote Streamable HTTP MCP hub connecting ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 167,877 clean, deduped software tools with OAuth 2.0 / 2.1 Dynamic Discovery. 100% Free for individuals and teams. Zero business records stored at rest (API keys and OAuth tokens are envelope-encrypted in vault). Operated by Lancaster Agentic LLC.
 
 ## Core Endpoints
 
-- [Universal MCP Homepage](https://universalmcp.app): Interactive directory of 120,607 software tools.
+- [Universal MCP Homepage](https://universalmcp.app): Interactive directory of 167,877 software tools.
 - [Flagship Multi-Software Hub](https://api.universalmcp.app/mcp): Single Streamable HTTP MCP server for all connected software.
 - [Per-Software Endpoint Pattern](https://api.universalmcp.app/mcp/{slug}): Dedicated Streamable HTTP MCP server.
 - [Per-Software Setup Guide Pattern](https://universalmcp.app/mcp/{slug}): Setup guide for ChatGPT, Claude, Gemini, Cursor & VS Code.
-- [Public Directory Search MCP](https://universalmcp.app/mcp/directory): Zero-auth MCP search over all 120,607 software tools.
+- [Public Directory Search MCP](https://universalmcp.app/mcp/directory): Zero-auth MCP search over all 167,877 software tools.
 - [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest): Verified `app.universalmcp/hub` listing.
 
-## 22 Vertical Catalog Repositories (100% Coverage: 120,607 Tools)
+## 22 Vertical Catalog Repositories (100% Coverage: 167,877 Tools)
 
-- [Accounting & ERP (22,669 tools)](https://github.com/LancasterAgentic/accounting-erp-mcp-servers): 91 Markdown shards.
-- [Business Operations & Specialized Verticals (21,675 tools)](https://github.com/LancasterAgentic/business-operations-mcp-servers): 84 Markdown shards.
-- [Marketing & Analytics (8,815 tools)](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers): 37 Markdown shards.
-- [AI & Automation (8,135 tools)](https://github.com/LancasterAgentic/ai-automation-mcp-servers): 33 Markdown shards.
-- [Manufacturing, Inventory & Automotive (7,972 tools)](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers): 34 Markdown shards.
-- [DevOps & IT Security (7,600 tools)](https://github.com/LancasterAgentic/devops-security-mcp-servers): 31 Markdown shards.
-- [Healthcare & Practice Operations (7,429 tools)](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers): 31 Markdown shards.
-- [E-Commerce & Retail (6,993 tools)](https://github.com/LancasterAgentic/ecommerce-mcp-servers): 29 Markdown shards.
-- [Legal & Compliance (4,994 tools)](https://github.com/LancasterAgentic/legal-compliance-mcp-servers): 21 Markdown shards.
-- [CRM & Sales (4,782 tools)](https://github.com/LancasterAgentic/crm-sales-mcp-servers): 19 Markdown shards.
-- [Construction & Real Estate (4,105 tools)](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers): 18 Markdown shards.
-- [HR & Payroll (3,534 tools)](https://github.com/LancasterAgentic/hr-payroll-mcp-servers): 14 Markdown shards.
-- [Communications & Productivity (2,571 tools)](https://github.com/LancasterAgentic/communications-productivity-mcp-servers): 11 Markdown shards.
-- [Education & LMS (1,814 tools)](https://github.com/LancasterAgentic/education-lms-mcp-servers): 8 Markdown shards.
-- [Hospitality & Events (1,554 tools)](https://github.com/LancasterAgentic/hospitality-events-mcp-servers): 7 Markdown shards.
-- [Finance & FinTech (1,403 tools)](https://github.com/LancasterAgentic/finance-fintech-mcp-servers): 6 Markdown shards.
-- [Customer Support & Success (1,048 tools)](https://github.com/LancasterAgentic/customer-support-mcp-servers): 5 Markdown shards.
-- [Data, Analytics & BI (951 tools)](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers): 4 Markdown shards.
-- [Logistics & Supply Chain (944 tools)](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers): 4 Markdown shards.
-- [Field Service & Trades (708 tools)](https://github.com/LancasterAgentic/field-service-mcp-servers): 3 Markdown shards.
-- [Project Management (632 tools)](https://github.com/LancasterAgentic/project-management-mcp-servers): 3 Markdown shards.
-- [Nonprofit & Civic (279 tools)](https://github.com/LancasterAgentic/nonprofit-mcp-servers): 2 Markdown shards.
+- [Accounting & ERP (32,464 tools)](https://github.com/LancasterAgentic/accounting-erp-mcp-servers): 132 Markdown shards.
+- [Business Operations & Specialized Verticals (30,047 tools)](https://github.com/LancasterAgentic/business-operations-mcp-servers): 118 Markdown shards.
+- [AI & Automation (12,765 tools)](https://github.com/LancasterAgentic/ai-automation-mcp-servers): 53 Markdown shards.
+- [Manufacturing, Inventory & Automotive (11,239 tools)](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers): 48 Markdown shards.
+- [Healthcare & Practice Operations (11,084 tools)](https://github.com/LancasterAgentic/healthcare-medical-mcp-servers): 46 Markdown shards.
+- [DevOps & IT Security (11,067 tools)](https://github.com/LancasterAgentic/devops-security-mcp-servers): 46 Markdown shards.
+- [Marketing & Analytics (10,932 tools)](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers): 46 Markdown shards.
+- [E-Commerce & Retail (9,284 tools)](https://github.com/LancasterAgentic/ecommerce-mcp-servers): 38 Markdown shards.
+- [Legal & Compliance (6,673 tools)](https://github.com/LancasterAgentic/legal-compliance-mcp-servers): 28 Markdown shards.
+- [CRM & Sales (6,422 tools)](https://github.com/LancasterAgentic/crm-sales-mcp-servers): 26 Markdown shards.
+- [Construction & Real Estate (5,343 tools)](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers): 23 Markdown shards.
+- [HR & Payroll (4,788 tools)](https://github.com/LancasterAgentic/hr-payroll-mcp-servers): 19 Markdown shards.
+- [Communications & Productivity (3,276 tools)](https://github.com/LancasterAgentic/communications-productivity-mcp-servers): 14 Markdown shards.
+- [Education & LMS (2,932 tools)](https://github.com/LancasterAgentic/education-lms-mcp-servers): 13 Markdown shards.
+- [Hospitality & Events (1,910 tools)](https://github.com/LancasterAgentic/hospitality-events-mcp-servers): 8 Markdown shards.
+- [Finance & FinTech (1,884 tools)](https://github.com/LancasterAgentic/finance-fintech-mcp-servers): 9 Markdown shards.
+- [Data, Analytics & BI (1,364 tools)](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers): 6 Markdown shards.
+- [Customer Support & Success (1,297 tools)](https://github.com/LancasterAgentic/customer-support-mcp-servers): 6 Markdown shards.
+- [Logistics & Supply Chain (1,174 tools)](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers): 5 Markdown shards.
+- [Field Service & Trades (791 tools)](https://github.com/LancasterAgentic/field-service-mcp-servers): 4 Markdown shards.
+- [Project Management (751 tools)](https://github.com/LancasterAgentic/project-management-mcp-servers): 4 Markdown shards.
+- [Nonprofit & Civic (390 tools)](https://github.com/LancasterAgentic/nonprofit-mcp-servers): 2 Markdown shards.
 
 ## Top 100 Software Integrations
 
