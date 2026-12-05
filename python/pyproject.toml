@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "universalmcp"
+version = "1.0.0"
+description = "Official Python CLI & SDK for Universal MCP — discover 195,884+ MCP tools and generate client configs for Claude, ChatGPT, Cursor, VS Code & Cline"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "Lancaster Agentic LLC", email = "support@universalmcp.app" }
+]
+keywords = ["mcp", "model-context-protocol", "ai", "claude", "chatgpt", "cursor", "agents", "openapi"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://universalmcp.app"
+Documentation = "https://universalmcp.app/agent-setup"
+Repository = "https://github.com/LancasterAgentic/universalmcp"
+Directory = "https://universalmcp.app/directory"
+Issues = "https://github.com/LancasterAgentic/universalmcp/issues"
+
+[project.scripts]
+universalmcp = "universalmcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/universalmcp"]
