@@ -6,15 +6,16 @@
 [![npm @universalmcp/mcp](https://img.shields.io/npm/v/@universalmcp/mcp)](https://www.npmjs.com/package/@universalmcp/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/LancasterAgentic/universalmcp/blob/main/LICENSE)
 
-**Connect ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 195,884 clean, deduped business software tools over stateless remote Streamable HTTP MCP.**
+**Connect ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 100,000+ clean, deduped business software tools (195,884 live catalog entries) over stateless remote Streamable HTTP MCP.**
 
 Universal MCP gives your AI assistant live, permission-controlled access to your CRM, accounting, ERP, fundraising, helpdesk, ecommerce, project management, HR, and DevOps software in under 60 seconds, with no local runtime to install and zero stored business records.
 
-- **Website & Live Directory (195,884 Tools):** [https://universalmcp.app](https://universalmcp.app)
+- **Website & Live Directory (100,000+ Software Tools):** [https://universalmcp.app](https://universalmcp.app)
 - **Flagship Hub Endpoint (Streamable HTTP):** `https://api.universalmcp.app/mcp`
 - **Dedicated Per-Software Endpoints:** `https://api.universalmcp.app/mcp/<slug>`
 - **Public Directory Search MCP (No Login):** `https://universalmcp.app/mcp/directory`
 - **CLI Bridge (`npm`):** `npx @universalmcp/mcp login`
+- **Security & Privacy (Read-Only by Default, Zero Stored Records):** [https://universalmcp.app/security](https://universalmcp.app/security) · [https://universalmcp.app/privacy](https://universalmcp.app/privacy)
 - **Authentication & Security:** OAuth 2.0 / 2.1 Dynamic Discovery (`/.well-known/oauth-protected-resource`) with bring-your-own credentials. Zero business records are stored at rest; API keys and OAuth tokens are envelope-encrypted in our vault with view-only defaults and per-user/per-area permissions.
 - **Pricing:** **100% Free** for individuals and teams (unlimited software tools, shared company connections, per-user/per-area permissions, no credit card required; subject to our [Terms of Service](https://universalmcp.app/terms)).
 - **Operator:** **[Lancaster Agentic LLC](https://lancasteragentic.com/)** (`2021 Synergy Ln, Sarasota, FL 34240, USA`; `support@lancasteragentic.com`)
@@ -23,7 +24,7 @@ Universal MCP gives your AI assistant live, permission-controlled access to your
 
 ---
 
-## Browse All 195,884 Software Tools Across 22 Vertical Repositories (796 Shards)
+## Browse All 100,000+ Software Tools (195,884 Deduped Across 22 Vertical Repositories)
 
 Every single one of the **195,884** deduped software tools is partitioned cleanly across **22 vertical repositories** in fast-loading `40-80 KB` Markdown shards (zero truncation, 1-hop crawlable via `/blob/main/`), plus the full machine-readable TSV at [`catalog/endpoints.tsv`](https://github.com/LancasterAgentic/universalmcp/blob/main/catalog/endpoints.tsv):
 
@@ -96,6 +97,6 @@ See [`catalog/README.md`](https://github.com/LancasterAgentic/universalmcp/blob/
 ## Open Datasets & Mirrors
 
 - **Hugging Face Dataset:** [huggingface.co/datasets/universalmcp/mcp-servers](https://huggingface.co/datasets/universalmcp/mcp-servers)
-- **Kaggle Dataset:** [kaggle.com/datasets/alexmyers123/universal-mcp-16893-servers](https://www.kaggle.com/datasets/alexmyers123/universal-mcp-16893-servers)
+- **Kaggle Dataset:** [Universal MCP Open Catalog Dataset on Kaggle](https://www.kaggle.com/datasets/alexmyers123/universal-mcp-16893-servers)
 - **AI Crawler Index:** [`llms.txt`](https://github.com/LancasterAgentic/universalmcp/blob/main/llms.txt) | [`llms-full.txt`](https://github.com/LancasterAgentic/universalmcp/blob/main/llms-full.txt)
 - **Official MCP Registry:** [app.universalmcp/hub](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
