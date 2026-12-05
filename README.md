@@ -1,5 +1,6 @@
 # Universal MCP
 
+[![Connect with Universal MCP](https://universalmcp.app/badge/universal-mcp.svg)](https://universalmcp.app/connect/universal-mcp)
 [![Universal MCP connector](https://glama.ai/mcp/connectors/app.universalmcp/hub/badges/score.svg)](https://glama.ai/mcp/connectors/app.universalmcp/hub)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-app.universalmcp%2Fhub-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
 [![Pricing: 100% Free](https://img.shields.io/badge/Pricing-100%25%20Free-16a34a)](https://universalmcp.app)
@@ -11,6 +12,7 @@
 Universal MCP gives your AI assistant live, permission-controlled access to your CRM, accounting, ERP, fundraising, helpdesk, ecommerce, project management, HR, and DevOps software in under 60 seconds, with no local runtime to install and zero stored business records.
 
 - **Website & Live Directory (100,000+ Software Tools):** [https://universalmcp.app](https://universalmcp.app)
+- **MCP Documentation & Client Setup Guides:** [https://universalmcp.app/docs/mcp](https://universalmcp.app/docs/mcp)
 - **Flagship Hub Endpoint (Streamable HTTP):** `https://api.universalmcp.app/mcp`
 - **Dedicated Per-Software Endpoints:** `https://api.universalmcp.app/mcp/<slug>`
 - **Public Directory Search MCP (No Login):** `https://universalmcp.app/mcp/directory`
