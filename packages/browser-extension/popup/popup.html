@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Universal MCP</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <div class="accent-bar" aria-hidden="true"></div>
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon-48.png" width="28" height="28" alt="" class="logo">
+          <div>
+            <h1 class="title">Universal MCP</h1>
+            <p class="subtitle">100,000+ AI software connectors</p>
+          </div>
+        </div>
+        <span class="badge">100% Free</span>
+      </header>
+
+      <form id="search-form" class="search-form" autocomplete="off">
+        <label for="search-input" class="sr-only">Search software tools</label>
+        <div class="search-row">
+          <input
+            id="search-input"
+            name="q"
+            type="search"
+            class="search-input"
+            placeholder="Search QuickBooks, HubSpot..."
+            autofocus
+          >
+          <button type="submit" class="btn-search">Search</button>
+        </div>
+      </form>
+
+      <section class="actions" aria-label="Quick links">
+        <button type="button" id="btn-connect" class="btn btn-primary">
+          <span>Connect Software</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" id="btn-directory" class="btn btn-secondary">
+          <span>Browse Directory</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </section>
+
+      <section class="endpoint-box" aria-label="Unified MCP endpoint">
+        <div class="endpoint-header">
+          <span class="endpoint-label">Remote MCP Endpoint</span>
+          <button type="button" id="btn-copy" class="copy-btn">Copy URL</button>
+        </div>
+        <code class="endpoint-url" id="endpoint-url">https://api.universalmcp.app/mcp</code>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="footer">
+        <a href="https://universalmcp.app/agent-setup" target="_blank" rel="noopener noreferrer">Setup Guide</a>
+        <span class="dot" aria-hidden="true">&middot;</span>
+        <a href="https://universalmcp.app/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+        <span class="dot" aria-hidden="true">&middot;</span>
+        <span class="entity">Lancaster Agentic LLC</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+.umcp-wrap {
+	max-width: 980px;
+}
+
+.umcp-hero {
+	position: relative;
+	background: #ffffff;
+	border: 1px solid #e7e2da;
+	border-radius: 8px;
+	padding: 20px 24px;
+	margin: 16px 0;
+	overflow: hidden;
+}
+
+.umcp-hero-bar {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #f6b72b 0%, #fdbf43 100%);
+}
+
+.umcp-hero h1 {
+	margin-top: 2px;
+	color: #302828;
+}
+
+.umcp-lead {
+	font-size: 14px;
+	color: #5c534e;
+	max-width: 72ch;
+}
+
+.umcp-cta-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+.umcp-wrap .umcp-btn-primary {
+	background: #302828;
+	border-color: #302828;
+	color: #ffffff;
+}
+
+.umcp-wrap .umcp-btn-primary:hover,
+.umcp-wrap .umcp-btn-primary:focus {
+	background: #1c1917;
+	border-color: #1c1917;
+	color: #ffffff;
+}
+
+.umcp-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.umcp-card {
+	background: #ffffff;
+	border: 1px solid #e7e2da;
+	border-radius: 8px;
+	padding: 18px 20px;
+}
+
+.umcp-card h2 {
+	margin-top: 0;
+	color: #302828;
+}
+
+.umcp-table th {
+	width: 40%;
+	font-weight: 600;
+	color: #302828;
+}
+
+.umcp-pill {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.umcp-pill-ok {
+	color: #1e6b45;
+	background: #eaf4ee;
+	border: 1px solid #c5e2d1;
+}
+
+.umcp-pill-warn {
+	color: #302828;
+	background: #f5f4f0;
+	border: 1px solid #f6b72b;
+}
+
+.umcp-steps {
+	margin-left: 18px;
+}
+
+.umcp-steps li {
+	margin-bottom: 12px;
+	color: #302828;
+}
+
+.umcp-settings-form {
+	margin-bottom: 16px;
+}
+
+.umcp-radio-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.umcp-snippet-wrap {
+	background: #f5f4f0;
+	border: 1px solid #e7e2da;
+	border-left: 3px solid #f6b72b;
+	border-radius: 6px;
+	padding: 12px 14px;
+	margin-bottom: 10px;
+}
+
+.umcp-snippet-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+	font-weight: 600;
+	color: #302828;
+}
+
+.umcp-code {
+	margin: 0;
+	padding: 10px;
+	background: #ffffff;
+	border: 1px solid #e7e2da;
+	border-radius: 4px;
+	overflow-x: auto;
+}
+
+.umcp-copy-status {
+	margin: 6px 0 0;
+	min-height: 16px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #1e6b45;
+}

@@ -1,0 +1,261 @@
+{
+  "info": {
+    "_postman_id": "8e3b9b5e-3d1a-4c8b-9f12-10a6b4c7d801",
+    "name": "Universal MCP Public Directory & Discovery API",
+    "description": "Public, login-free discovery and Model Context Protocol (MCP) directory search API for Universal MCP (195,884+ business and developer software tools across 21 categories). Operated by Lancaster Agentic LLC (Florida, USA). 100% free forever.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://universalmcp.app",
+      "type": "string"
+    },
+    {
+      "key": "softwareSlug",
+      "value": "quickbooks",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Search 195,884+ software tools in the Universal MCP catalog",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response includes matching software tools', function () {",
+              "    pm.expect(pm.response.text()).to.include('QuickBooks');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/markdown, application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/.well-known/search?q={{softwareSlug}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ".well-known",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "{{softwareSlug}}",
+              "description": "Software name, slug, category, or capability query (e.g., quickbooks, hubspot, stripe)."
+            }
+          ]
+        },
+        "description": "Login-free search endpoint for AI agents and developer integrations."
+      },
+      "response": []
+    },
+    {
+      "name": "Directory MCP: List Tools (tools/list)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Returns search_software tool', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.jsonrpc).to.eql('2.0');",
+              "    pm.expect(JSON.stringify(json.result)).to.include('search_software');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/mcp/directory",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "mcp",
+            "directory"
+          ]
+        },
+        "description": "Login-free MCP Streamable HTTP endpoint exposing the read-only `search_software` tool for discovering software integrations and remote MCP endpoint URLs."
+      },
+      "response": []
+    },
+    {
+      "name": "Directory MCP: Search Software (tools/call)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Returns JSON-RPC 2.0 result', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.jsonrpc).to.eql('2.0');",
+              "    pm.expect(json.result).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_software\",\n    \"arguments\": {\n      \"query\": \"{{softwareSlug}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/mcp/directory",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "mcp",
+            "directory"
+          ]
+        },
+        "description": "Invoke the public read-only search_software MCP tool to discover remote MCP endpoints and setup guides."
+      },
+      "response": []
+    },
+    {
+      "name": "Machine-readable MCP Server Card metadata",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Valid MCP Server Card JSON', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.serverInfo.name).to.eql('universal-mcp');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/.well-known/mcp/server-card.json",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ".well-known",
+            "mcp",
+            "server-card.json"
+          ]
+        },
+        "description": "Fetch machine-readable MCP Server Card metadata for Universal MCP."
+      },
+      "response": []
+    },
+    {
+      "name": "Machine-readable LLMs.txt index for Universal MCP",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Returns Markdown index', function () {",
+              "    pm.expect(pm.response.text()).to.include('Universal MCP');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/plain"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/llms.txt",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "llms.txt"
+          ]
+        },
+        "description": "Fetch the machine-readable LLMs.txt documentation and endpoint index."
+      },
+      "response": []
+    }
+  ]
+}
