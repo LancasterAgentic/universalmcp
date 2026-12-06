@@ -1,4 +1,4 @@
-# Chrome Web Store, Edge Add-ons & Firefox AMO Listing â€” Universal MCP
+# Chrome Web Store, Edge Add-ons & Firefox AMO Listing — Universal MCP
 
 > Last Updated: 2026-12-06
 

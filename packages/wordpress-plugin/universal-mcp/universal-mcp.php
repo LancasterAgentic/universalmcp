@@ -156,6 +156,7 @@ function umcp_render_tools_page() {
 	$profile_url    = admin_url( 'profile.php#application-passwords-section' );
 	?>
 	<div class="wrap umcp-wrap">
+		<?php settings_errors(); ?>
 		<div class="umcp-hero">
 			<div class="umcp-hero-bar" aria-hidden="true"></div>
 			<h1><?php echo esc_html__( 'Universal MCP for WordPress', 'universal-mcp' ); ?></h1>
