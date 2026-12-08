@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse 100,000+ Live Business Software Connectors (100% Free)
+    url: https://universalmcp.app
+    about: Check if your software already has a live 1-click Universal MCP setup page before opening a request.
+  - name: Ask Setup & Workflow Questions (GitHub Discussions)
+    url: https://github.com/LancasterAgentic/universalmcp/discussions
+    about: Get help connecting Claude, ChatGPT, Cursor, or Claude Code, or share industry workflows.
+  - name: Awesome Business AI Prompts & Installable SKILL.md Packs
+    url: https://github.com/LancasterAgentic/awesome-business-ai-prompts
+    about: 144 copy-paste business prompts and 12 installable agent skill packs across 12 real-world business roles.

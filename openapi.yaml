@@ -1,0 +1,105 @@
+openapi: 3.0.3
+info:
+  title: Universal MCP Public Directory & Discovery API
+  version: 1.0.0
+  description: >
+    Public, login-free discovery and Model Context Protocol (MCP) directory search API for
+    Universal MCP (195,884+ business and developer software tools across 21 categories).
+    Operated by Lancaster Agentic LLC (Florida, USA). 100% free forever.
+  contact:
+    name: Universal MCP Support (Lancaster Agentic LLC)
+    url: https://universalmcp.app
+    email: support@universalmcp.app
+  license:
+    name: MIT
+    url: https://github.com/LancasterAgentic/universalmcp/blob/main/LICENSE
+  x-logo:
+    url: https://universalmcp.app/assets/img/logo-mark-512.png
+externalDocs:
+  description: AI Agent Setup & Discovery Documentation
+  url: https://universalmcp.app/agent-setup
+servers:
+  - url: https://universalmcp.app
+    description: Universal MCP Public Discovery & Directory Server
+  - url: https://api.universalmcp.app
+    description: Universal MCP Unified Streamable HTTP Gateway (OAuth 2.1 + PKCE S256)
+paths:
+  /.well-known/search:
+    get:
+      operationId: searchCatalog
+      summary: Search 195,884+ software tools in the Universal MCP catalog
+      description: Login-free search endpoint for AI agents and developer integrations.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Software name, slug, category, or capability query (e.g., quickbooks, hubspot, stripe).
+          schema:
+            type: string
+            example: quickbooks
+      responses:
+        '200':
+          description: Matching software tools and MCP endpoints
+          content:
+            application/json:
+              schema:
+                type: object
+  /mcp/directory:
+    post:
+      operationId: directoryMcpRpc
+      summary: Public read-only JSON-RPC 2.0 MCP Directory Search
+      description: >
+        Login-free MCP Streamable HTTP endpoint exposing the read-only `search_software` tool
+        for discovering software integrations and remote MCP endpoint URLs.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - jsonrpc
+                - id
+                - method
+              properties:
+                jsonrpc:
+                  type: string
+                  enum: ['2.0']
+                id:
+                  oneOf:
+                    - type: integer
+                    - type: string
+                method:
+                  type: string
+                  example: tools/call
+                params:
+                  type: object
+      responses:
+        '200':
+          description: JSON-RPC 2.0 MCP tool response
+          content:
+            application/json:
+              schema:
+                type: object
+  /.well-known/mcp/server-card.json:
+    get:
+      operationId: getMcpServerCard
+      summary: Machine-readable MCP Server Card metadata
+      responses:
+        '200':
+          description: MCP Server Card JSON document
+          content:
+            application/json:
+              schema:
+                type: object
+  /llms.txt:
+    get:
+      operationId: getLlmsTxt
+      summary: Machine-readable LLMs.txt index for Universal MCP
+      responses:
+        '200':
+          description: Plain-text Markdown index of Universal MCP documentation and endpoints
+          content:
+            text/plain:
+              schema:
+                type: string

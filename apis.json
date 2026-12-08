@@ -1,0 +1,88 @@
+{
+  "aid": "universalmcp:public-directory",
+  "name": "Universal MCP",
+  "description": "100% free Model Context Protocol (MCP) catalog and unified Streamable HTTP gateway connecting AI clients (ChatGPT, Claude, Gemini, Cursor, VS Code, Windsurf, Cline) to 195,884+ business and developer software tools with OAuth 2.1 + PKCE S256 and granular per-person permissions.",
+  "image": "https://universalmcp.app/assets/img/logo-mark-512.png",
+  "url": "https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/apis.json",
+  "created": "2026-12-05",
+  "modified": "2026-12-05",
+  "specificationVersion": "0.18",
+  "tags": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "integrations",
+    "openapi",
+    "saas",
+    "oauth"
+  ],
+  "apis": [
+    {
+      "aid": "universalmcp:directory-api",
+      "name": "Universal MCP Public Directory & Discovery API",
+      "description": "Login-free JSON-RPC 2.0 MCP directory search and OpenAPI discovery across 195,884+ software tools.",
+      "image": "https://universalmcp.app/assets/img/logo-mark-512.png",
+      "humanURL": "https://universalmcp.app/agent-setup",
+      "baseURL": "https://universalmcp.app",
+      "tags": [
+        "mcp",
+        "directory",
+        "ai-agents",
+        "search"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/LancasterAgentic/universalmcp/main/openapi.yaml"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://universalmcp.app/agent-setup"
+        },
+        {
+          "type": "GettingStarted",
+          "url": "https://universalmcp.app/directory"
+        },
+        {
+          "type": "Security",
+          "url": "https://universalmcp.app/security"
+        },
+        {
+          "type": "PrivacyPolicy",
+          "url": "https://universalmcp.app/privacy"
+        }
+      ]
+    },
+    {
+      "aid": "universalmcp:streamable-http-gateway",
+      "name": "Universal MCP Streamable HTTP Gateway",
+      "description": "Unified OAuth 2.1 + PKCE S256 remote MCP endpoint (https://api.universalmcp.app/mcp) for connecting AI assistants to business and developer tools.",
+      "image": "https://universalmcp.app/assets/img/logo-mark-512.png",
+      "humanURL": "https://universalmcp.app",
+      "baseURL": "https://api.universalmcp.app/mcp",
+      "tags": [
+        "mcp",
+        "streamable-http",
+        "oauth2",
+        "pkce"
+      ],
+      "properties": [
+        {
+          "type": "Documentation",
+          "url": "https://universalmcp.app/agent-setup"
+        },
+        {
+          "type": "Authentication",
+          "url": "https://api.universalmcp.app/.well-known/oauth-authorization-server"
+        }
+      ]
+    }
+  ],
+  "maintainers": [
+    {
+      "FN": "Lancaster Agentic LLC",
+      "email": "support@universalmcp.app",
+      "url": "https://universalmcp.app"
+    }
+  ]
+}

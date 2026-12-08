@@ -1,0 +1,63 @@
+{
+  "name": "universal-mcp",
+  "displayName": "Universal MCP",
+  "description": "Connect VS Code, Cursor, and Windsurf to 100,000+ software tools over 100% free remote Streamable HTTP MCP.",
+  "version": "1.0.0",
+  "publisher": "lancaster-agentic",
+  "license": "MIT",
+  "author": {
+    "name": "Lancaster Agentic LLC",
+    "email": "support@universalmcp.app",
+    "url": "https://universalmcp.app"
+  },
+  "homepage": "https://universalmcp.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LancasterAgentic/universalmcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LancasterAgentic/universalmcp/issues",
+    "email": "support@universalmcp.app"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#302828",
+    "theme": "dark"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "universal-mcp",
+    "copilot"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "universalMcp.connectSoftware",
+        "title": "Universal MCP: Connect Software"
+      },
+      {
+        "command": "universalMcp.copyServerConfig",
+        "title": "Universal MCP: Copy MCP Server Config"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.3"
+  }
+}

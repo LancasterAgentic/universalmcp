@@ -1,0 +1,36 @@
+# Universal MCP
+
+> Stateless remote Streamable HTTP MCP hub connecting ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 95,087 clean, deduped software tools with OAuth 2.0 / 2.1 Dynamic Discovery. 100% Free for individuals and teams. Zero business records stored at rest (API keys and OAuth tokens are envelope-encrypted in vault). Operated by Lancaster Agentic LLC.
+
+## Core Endpoints
+
+- [Universal MCP Homepage](https://universalmcp.app): Interactive directory of 95,087 software tools.
+- [Flagship Multi-Software Hub](https://api.universalmcp.app/mcp): Single Streamable HTTP MCP server for all connected software.
+- [Per-Software Endpoint Pattern](https://api.universalmcp.app/mcp/{slug}): Dedicated Streamable HTTP MCP server.
+- [Per-Software Setup Guide Pattern](https://universalmcp.app/mcp/{slug}): Setup guide for ChatGPT, Claude, Gemini, Cursor & VS Code.
+- [Public Directory Search MCP](https://universalmcp.app/mcp/directory): Zero-auth MCP search over all 95,087 software tools.
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest): Verified `app.universalmcp/hub` listing.
+
+## 21 Vertical Catalog Repositories (100% Coverage: 95,087 Tools)
+
+- [Business Operations & Specialized Verticals (19,850 tools)](https://github.com/LancasterAgentic/business-operations-mcp-servers/blob/main/README.md): 77 Markdown shards.
+- [Accounting & ERP (19,402 tools)](https://github.com/LancasterAgentic/accounting-erp-mcp-servers/blob/main/README.md): 77 Markdown shards.
+- [Manufacturing, Inventory & Automotive (7,304 tools)](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers/blob/main/README.md): 31 Markdown shards.
+- [Marketing & Analytics (6,633 tools)](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers/blob/main/README.md): 28 Markdown shards.
+- [DevOps & IT Security (6,527 tools)](https://github.com/LancasterAgentic/devops-security-mcp-servers/blob/main/README.md): 27 Markdown shards.
+- [E-Commerce & Retail (6,521 tools)](https://github.com/LancasterAgentic/ecommerce-mcp-servers/blob/main/README.md): 27 Markdown shards.
+- [Legal & Compliance (4,515 tools)](https://github.com/LancasterAgentic/legal-compliance-mcp-servers/blob/main/README.md): 19 Markdown shards.
+- [CRM & Sales (4,046 tools)](https://github.com/LancasterAgentic/crm-sales-mcp-servers/blob/main/README.md): 16 Markdown shards.
+- [Construction & Real Estate (3,770 tools)](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers/blob/main/README.md): 16 Markdown shards.
+- [HR & Payroll (3,207 tools)](https://github.com/LancasterAgentic/hr-payroll-mcp-servers/blob/main/README.md): 13 Markdown shards.
+- [Communications & Productivity (2,073 tools)](https://github.com/LancasterAgentic/communications-productivity-mcp-servers/blob/main/README.md): 9 Markdown shards.
+- [AI & Automation (1,992 tools)](https://github.com/LancasterAgentic/ai-automation-mcp-servers/blob/main/README.md): 9 Markdown shards.
+- [Education & LMS (1,983 tools)](https://github.com/LancasterAgentic/education-lms-mcp-servers/blob/main/README.md): 9 Markdown shards.
+- [Hospitality & Events (1,702 tools)](https://github.com/LancasterAgentic/hospitality-events-mcp-servers/blob/main/README.md): 7 Markdown shards.
+- [Finance & FinTech (1,685 tools)](https://github.com/LancasterAgentic/finance-fintech-mcp-servers/blob/main/README.md): 8 Markdown shards.
+- [Logistics & Supply Chain (1,097 tools)](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers/blob/main/README.md): 5 Markdown shards.
+- [Customer Support & Success (742 tools)](https://github.com/LancasterAgentic/customer-support-mcp-servers/blob/main/README.md): 4 Markdown shards.
+- [Field Service & Trades (682 tools)](https://github.com/LancasterAgentic/field-service-mcp-servers/blob/main/README.md): 3 Markdown shards.
+- [Project Management (635 tools)](https://github.com/LancasterAgentic/project-management-mcp-servers/blob/main/README.md): 3 Markdown shards.
+- [Data, Analytics & BI (379 tools)](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers/blob/main/README.md): 2 Markdown shards.
+- [Nonprofit & Civic (342 tools)](https://github.com/LancasterAgentic/nonprofit-mcp-servers/blob/main/README.md): 2 Markdown shards.

@@ -1,0 +1,23 @@
+{
+  "name": "universal-mcp",
+  "version": "2026.12.0",
+  "description": "Connect Claude & Claude Code to 167,877 business software tools over stateless Streamable HTTP MCP \u2014 100% Free, Admin Write / Member Read-Only Defaults, per-person permissions, zero stored records.",
+  "author": {
+    "name": "Lancaster Agentic LLC",
+    "url": "https://lancasteragentic.com/",
+    "email": "support@universalmcp.app"
+  },
+  "homepage": "https://universalmcp.app",
+  "repository": "https://github.com/LancasterAgentic/universalmcp",
+  "license": "MIT",
+  "mcpServers": {
+    "universal-mcp": {
+      "type": "http",
+      "url": "https://api.universalmcp.app/mcp"
+    },
+    "universal-mcp-directory": {
+      "type": "http",
+      "url": "https://universalmcp.app/mcp/directory"
+    }
+  }
+}

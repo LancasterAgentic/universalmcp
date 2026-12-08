@@ -1,0 +1,3 @@
+# Exclude repository assets from the Docker build context;
+# the image installs the published @universalmcp/mcp package cleanly.
+*

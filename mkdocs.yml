@@ -1,0 +1,12 @@
+site_name: Universal MCP Documentation
+site_url: https://universalmcp.app
+site_description: Connect any AI client (ChatGPT, Claude, Gemini, Cursor, VS Code, Cline) to 195,884+ business and developer software tools via one 100% free remote MCP gateway.
+repo_url: https://github.com/LancasterAgentic/universalmcp
+repo_name: LancasterAgentic/universalmcp
+copyright: Copyright &copy; 2026 Lancaster Agentic LLC (Florida, USA)
+theme:
+  name: readthedocs
+nav:
+  - Home: README.md
+  - AI Client Install Guide: llms-install.md
+docs_dir: .

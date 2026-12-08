@@ -1,0 +1,12 @@
+---
+description: Best practices when querying live business software via Universal MCP (https://api.universalmcp.app/mcp)
+globs:
+alwaysApply: false
+---
+
+# Universal MCP Usage Rules
+
+- **Endpoint:** Use `https://api.universalmcp.app/mcp` (multi-software hub) or `https://api.universalmcp.app/mcp/<slug>` (single-software endpoint) over stateless Streamable HTTP with OAuth 2.1.
+- **Public Discovery (Zero Auth):** Use `https://universalmcp.app/mcp/directory` (`search_software`) to find exact `<slug>` identifiers across all 167,877 supported software tools.
+- **Read-Only First:** Connections default to read-only. Never perform mutating writes (invoices, orders, records) without explicit user confirmation.
+- **Compliance Boundary:** Never transmit clinical EHR/PHI records, raw payment card PAN/CVV numbers, or Social Security numbers (Universal MCP is not HIPAA-compliant and does not offer a BAA).

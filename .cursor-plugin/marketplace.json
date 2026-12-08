@@ -1,0 +1,46 @@
+{
+  "name": "universal-mcp",
+  "displayName": "Universal MCP",
+  "version": "2026.12.0",
+  "description": "100% Free remote Streamable HTTP MCP gateway connecting Cursor to 167,877 business software tools (CRM, accounting, ERP, field service, ecommerce, DevOps) with read-only defaults, per-person permissions, and zero stored business records.",
+  "publisher": {
+    "name": "Lancaster Agentic LLC",
+    "url": "https://lancasteragentic.com/",
+    "email": "support@universalmcp.app"
+  },
+  "homepage": "https://universalmcp.app",
+  "repository": "https://github.com/LancasterAgentic/universalmcp",
+  "license": "MIT",
+  "categories": [
+    "MCP Servers",
+    "Integrations",
+    "Productivity",
+    "Business Software"
+  ],
+  "keywords": [
+    "mcp",
+    "remote-mcp",
+    "mcp-gateway",
+    "streamable-http",
+    "oauth2",
+    "crm",
+    "accounting",
+    "erp"
+  ],
+  "mcpServers": {
+    "universal-mcp": {
+      "url": "https://api.universalmcp.app/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth2.1"
+    },
+    "universal-mcp-directory": {
+      "url": "https://universalmcp.app/mcp/directory",
+      "transport": "streamable-http",
+      "auth": "none",
+      "readOnly": true
+    }
+  },
+  "rules": [
+    ".cursor/rules/universal-mcp.mdc"
+  ]
+}

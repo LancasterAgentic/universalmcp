@@ -1,0 +1,240 @@
+{
+  "info": {
+    "_postman_id": "9f4c1a6f-4e2b-4d9c-a023-21b7c5d8e902",
+    "name": "Universal MCP Unified Streamable HTTP Gateway",
+    "description": "OAuth 2.1 + PKCE S256 discovery and Streamable HTTP MCP gateway requests for https://api.universalmcp.app/mcp and dedicated per-software endpoints https://api.universalmcp.app/mcp/{slug}. Operated by Lancaster Agentic LLC (https://universalmcp.app). 100% free forever.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "apiUrl",
+      "value": "https://api.universalmcp.app",
+      "type": "string"
+    },
+    {
+      "key": "softwareSlug",
+      "value": "quickbooks",
+      "type": "string"
+    },
+    {
+      "key": "bearerToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "OAuth 2.1 Discovery",
+      "item": [
+        {
+          "name": "Get Protected Resource Metadata",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Declares authorization_servers', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.authorization_servers).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{apiUrl}}/.well-known/oauth-protected-resource/mcp",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                ".well-known",
+                "oauth-protected-resource",
+                "mcp"
+              ]
+            },
+            "description": "RFC 9728 OAuth 2.1 Protected Resource Metadata for the Universal MCP gateway."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Authorization Server Metadata",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Supports PKCE S256', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.code_challenge_methods_supported).to.include('S256');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{apiUrl}}/.well-known/oauth-authorization-server",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                ".well-known",
+                "oauth-authorization-server"
+              ]
+            },
+            "description": "RFC 8414 OAuth 2.1 Authorization Server Metadata supporting Dynamic Client Registration and PKCE S256."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authenticated MCP Requests (OAuth Bearer)",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{bearerToken}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Unified Hub: Initialize Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"initialize\",\n  \"params\": {\n    \"protocolVersion\": \"2025-03-26\",\n    \"capabilities\": {},\n    \"clientInfo\": {\n      \"name\": \"postman-client\",\n      \"version\": \"1.0.0\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{apiUrl}}/mcp",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Initialize an authenticated Streamable HTTP MCP session against the unified Universal MCP hub."
+          },
+          "response": []
+        },
+        {
+          "name": "Unified Hub: List Connected Tools (tools/list)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{apiUrl}}/mcp",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "List all tools enabled for the authenticated user across their connected software in Universal MCP."
+          },
+          "response": []
+        },
+        {
+          "name": "Per-Software Endpoint: List Tools (tools/list)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{apiUrl}}/mcp/{{softwareSlug}}",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "mcp",
+                "{{softwareSlug}}"
+              ]
+            },
+            "description": "List tools scoped to a single software slug (for example quickbooks, hubspot, stripe, or wordpress)."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

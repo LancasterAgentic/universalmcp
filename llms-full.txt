@@ -1,0 +1,139 @@
+# Universal MCP
+
+> Stateless remote Streamable HTTP MCP hub connecting ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 95,087 clean, deduped software tools with OAuth 2.0 / 2.1 Dynamic Discovery. 100% Free for individuals and teams. Zero business records stored at rest (API keys and OAuth tokens are envelope-encrypted in vault). Operated by Lancaster Agentic LLC.
+
+## Core Endpoints
+
+- [Universal MCP Homepage](https://universalmcp.app): Interactive directory of 95,087 software tools.
+- [Flagship Multi-Software Hub](https://api.universalmcp.app/mcp): Single Streamable HTTP MCP server for all connected software.
+- [Per-Software Endpoint Pattern](https://api.universalmcp.app/mcp/{slug}): Dedicated Streamable HTTP MCP server.
+- [Per-Software Setup Guide Pattern](https://universalmcp.app/mcp/{slug}): Setup guide for ChatGPT, Claude, Gemini, Cursor & VS Code.
+- [Public Directory Search MCP](https://universalmcp.app/mcp/directory): Zero-auth MCP search over all 95,087 software tools.
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest): Verified `app.universalmcp/hub` listing.
+
+## 21 Vertical Catalog Repositories (100% Coverage: 95,087 Tools)
+
+- [Business Operations & Specialized Verticals (19,850 tools)](https://github.com/LancasterAgentic/business-operations-mcp-servers/blob/main/README.md): 77 Markdown shards.
+- [Accounting & ERP (19,402 tools)](https://github.com/LancasterAgentic/accounting-erp-mcp-servers/blob/main/README.md): 77 Markdown shards.
+- [Manufacturing, Inventory & Automotive (7,304 tools)](https://github.com/LancasterAgentic/manufacturing-inventory-mcp-servers/blob/main/README.md): 31 Markdown shards.
+- [Marketing & Analytics (6,633 tools)](https://github.com/LancasterAgentic/marketing-analytics-mcp-servers/blob/main/README.md): 28 Markdown shards.
+- [DevOps & IT Security (6,527 tools)](https://github.com/LancasterAgentic/devops-security-mcp-servers/blob/main/README.md): 27 Markdown shards.
+- [E-Commerce & Retail (6,521 tools)](https://github.com/LancasterAgentic/ecommerce-mcp-servers/blob/main/README.md): 27 Markdown shards.
+- [Legal & Compliance (4,515 tools)](https://github.com/LancasterAgentic/legal-compliance-mcp-servers/blob/main/README.md): 19 Markdown shards.
+- [CRM & Sales (4,046 tools)](https://github.com/LancasterAgentic/crm-sales-mcp-servers/blob/main/README.md): 16 Markdown shards.
+- [Construction & Real Estate (3,770 tools)](https://github.com/LancasterAgentic/construction-real-estate-mcp-servers/blob/main/README.md): 16 Markdown shards.
+- [HR & Payroll (3,207 tools)](https://github.com/LancasterAgentic/hr-payroll-mcp-servers/blob/main/README.md): 13 Markdown shards.
+- [Communications & Productivity (2,073 tools)](https://github.com/LancasterAgentic/communications-productivity-mcp-servers/blob/main/README.md): 9 Markdown shards.
+- [AI & Automation (1,992 tools)](https://github.com/LancasterAgentic/ai-automation-mcp-servers/blob/main/README.md): 9 Markdown shards.
+- [Education & LMS (1,983 tools)](https://github.com/LancasterAgentic/education-lms-mcp-servers/blob/main/README.md): 9 Markdown shards.
+- [Hospitality & Events (1,702 tools)](https://github.com/LancasterAgentic/hospitality-events-mcp-servers/blob/main/README.md): 7 Markdown shards.
+- [Finance & FinTech (1,685 tools)](https://github.com/LancasterAgentic/finance-fintech-mcp-servers/blob/main/README.md): 8 Markdown shards.
+- [Logistics & Supply Chain (1,097 tools)](https://github.com/LancasterAgentic/logistics-supply-chain-mcp-servers/blob/main/README.md): 5 Markdown shards.
+- [Customer Support & Success (742 tools)](https://github.com/LancasterAgentic/customer-support-mcp-servers/blob/main/README.md): 4 Markdown shards.
+- [Field Service & Trades (682 tools)](https://github.com/LancasterAgentic/field-service-mcp-servers/blob/main/README.md): 3 Markdown shards.
+- [Project Management (635 tools)](https://github.com/LancasterAgentic/project-management-mcp-servers/blob/main/README.md): 3 Markdown shards.
+- [Data, Analytics & BI (379 tools)](https://github.com/LancasterAgentic/data-analytics-bi-mcp-servers/blob/main/README.md): 2 Markdown shards.
+- [Nonprofit & Civic (342 tools)](https://github.com/LancasterAgentic/nonprofit-mcp-servers/blob/main/README.md): 2 Markdown shards.
+
+## Top 100 Software Integrations
+
+- **Datadog** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/datadog` | Guide: https://universalmcp.app/mcp/datadog
+- **SAP Business One** (ERP & Accounting): `https://api.universalmcp.app/mcp/sap-business-one` | Guide: https://universalmcp.app/mcp/sap-business-one
+- **Snowflake** (AI, Data & Automation): `https://api.universalmcp.app/mcp/snowflake` | Guide: https://universalmcp.app/mcp/snowflake
+- **ServiceNow** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/servicenow` | Guide: https://universalmcp.app/mcp/servicenow
+- **HubSpot** (CRM & Sales): `https://api.universalmcp.app/mcp/hubspot` | Guide: https://universalmcp.app/mcp/hubspot
+- **Odoo** (ERP & Accounting): `https://api.universalmcp.app/mcp/odoo` | Guide: https://universalmcp.app/mcp/odoo
+- **Salesforce** (CRM & Sales): `https://api.universalmcp.app/mcp/salesforce` | Guide: https://universalmcp.app/mcp/salesforce
+- **Sage 100** (ERP & Accounting): `https://api.universalmcp.app/mcp/sage-100` | Guide: https://universalmcp.app/mcp/sage-100
+- **AWS** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/aws` | Guide: https://universalmcp.app/mcp/aws
+- **AccuLynx** (Construction & Real Estate): `https://api.universalmcp.app/mcp/acculynx` | Guide: https://universalmcp.app/mcp/acculynx
+- **DigiCert** (AI, Data & Automation): `https://api.universalmcp.app/mcp/digicert` | Guide: https://universalmcp.app/mcp/digicert
+- **Workday** (HR & Payroll): `https://api.universalmcp.app/mcp/workday` | Guide: https://universalmcp.app/mcp/workday
+- **Epicor Kinetic** (ERP & Accounting): `https://api.universalmcp.app/mcp/epicor-kinetic` | Guide: https://universalmcp.app/mcp/epicor-kinetic
+- **Procore** (Construction & Real Estate): `https://api.universalmcp.app/mcp/procore` | Guide: https://universalmcp.app/mcp/procore
+- **Samsara** (Logistics & Fleet): `https://api.universalmcp.app/mcp/samsara` | Guide: https://universalmcp.app/mcp/samsara
+- **SAP S/4HANA** (ERP & Accounting): `https://api.universalmcp.app/mcp/sap` | Guide: https://universalmcp.app/mcp/sap
+- **ADP Workforce Now** (HR & Payroll): `https://api.universalmcp.app/mcp/adp` | Guide: https://universalmcp.app/mcp/adp
+- **Epicor Prophet 21** (ERP & Accounting): `https://api.universalmcp.app/mcp/epicor-prophet-21` | Guide: https://universalmcp.app/mcp/epicor-prophet-21
+- **Sage Intacct** (ERP & Accounting): `https://api.universalmcp.app/mcp/sage-intacct` | Guide: https://universalmcp.app/mcp/sage-intacct
+- **ServiceTitan** (Field Service & Trades): `https://api.universalmcp.app/mcp/servicetitan` | Guide: https://universalmcp.app/mcp/servicetitan
+- **Infor CloudSuite** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite` | Guide: https://universalmcp.app/mcp/infor-cloudsuite
+- **Oracle NetSuite** (ERP & Accounting): `https://api.universalmcp.app/mcp/netsuite` | Guide: https://universalmcp.app/mcp/netsuite
+- **Buildertrend** (Construction & Real Estate): `https://api.universalmcp.app/mcp/buildertrend` | Guide: https://universalmcp.app/mcp/buildertrend
+- **Acumatica Cloud ERP** (ERP & Accounting): `https://api.universalmcp.app/mcp/acumatica` | Guide: https://universalmcp.app/mcp/acumatica
+- **Fishbowl Inventory** (Manufacturing & Supply Chain): `https://api.universalmcp.app/mcp/fishbowl` | Guide: https://universalmcp.app/mcp/fishbowl
+- **SYSPRO ERP** (ERP & Accounting): `https://api.universalmcp.app/mcp/syspro` | Guide: https://universalmcp.app/mcp/syspro
+- **Pardot** (Marketing & Analytics): `https://api.universalmcp.app/mcp/pardot` | Guide: https://universalmcp.app/mcp/pardot
+- **MasterCard ABU** (Finance, FinTech & Insurance): `https://api.universalmcp.app/mcp/mastercard-abu` | Guide: https://universalmcp.app/mcp/mastercard-abu
+- **ICE** (Marketing & Analytics): `https://api.universalmcp.app/mcp/ice` | Guide: https://universalmcp.app/mcp/ice
+- **Abbyy** (Legal & Compliance): `https://api.universalmcp.app/mcp/abbyy` | Guide: https://universalmcp.app/mcp/abbyy
+- **Emplifi** (ERP & Accounting): `https://api.universalmcp.app/mcp/emplifi` | Guide: https://universalmcp.app/mcp/emplifi
+- **BlackLine** (AI, Data & Automation): `https://api.universalmcp.app/mcp/blackline` | Guide: https://universalmcp.app/mcp/blackline
+- **Infor LN** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-ln` | Guide: https://universalmcp.app/mcp/infor-ln
+- **Infor M3** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-m3` | Guide: https://universalmcp.app/mcp/infor-m3
+- **Sonatype Guide** (Manufacturing & Supply Chain): `https://api.universalmcp.app/mcp/sonatype-guide` | Guide: https://universalmcp.app/mcp/sonatype-guide
+- **Infor CloudSuite Industrial** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite-industrial` | Guide: https://universalmcp.app/mcp/infor-cloudsuite-industrial
+- **Infor Distribution M3** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-distribution-m3` | Guide: https://universalmcp.app/mcp/infor-distribution-m3
+- **CleverTap** (Marketing & Analytics): `https://api.universalmcp.app/mcp/clevertap` | Guide: https://universalmcp.app/mcp/clevertap
+- **Rockerbox** (Marketing & Analytics): `https://api.universalmcp.app/mcp/rockerbox` | Guide: https://universalmcp.app/mcp/rockerbox
+- **Infor CloudSuite Construction** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite-construction` | Guide: https://universalmcp.app/mcp/infor-cloudsuite-construction
+- **Infor CRM** (CRM & Sales): `https://api.universalmcp.app/mcp/infor-crm` | Guide: https://universalmcp.app/mcp/infor-crm
+- **Zebra Workcloud Communication** (HR & Payroll): `https://api.universalmcp.app/mcp/zebra-workcloud-communication` | Guide: https://universalmcp.app/mcp/zebra-workcloud-communication
+- **Infor CloudSuite Financials** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite-financials` | Guide: https://universalmcp.app/mcp/infor-cloudsuite-financials
+- **Fastly** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/fastly` | Guide: https://universalmcp.app/mcp/fastly
+- **Informance** (Marketing & Analytics): `https://api.universalmcp.app/mcp/informance` | Guide: https://universalmcp.app/mcp/informance
+- **SAP Concur** (ERP & Accounting): `https://api.universalmcp.app/mcp/sap-concur` | Guide: https://universalmcp.app/mcp/sap-concur
+- **Optimizely** (Other B2B Software): `https://api.universalmcp.app/mcp/optimizely` | Guide: https://universalmcp.app/mcp/optimizely
+- **Awin** (Marketing & Analytics): `https://api.universalmcp.app/mcp/awin` | Guide: https://universalmcp.app/mcp/awin
+- **CB Insights** (AI, Data & Automation): `https://api.universalmcp.app/mcp/cb-insights` | Guide: https://universalmcp.app/mcp/cb-insights
+- **Puppet** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/puppet` | Guide: https://universalmcp.app/mcp/puppet
+- **Equifax** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/equifax` | Guide: https://universalmcp.app/mcp/equifax
+- **SAS 9.4 - SAS Managed Cloud Services** (ERP & Accounting): `https://api.universalmcp.app/mcp/sas-9-4-sas-managed-cloud-services` | Guide: https://universalmcp.app/mcp/sas-9-4-sas-managed-cloud-services
+- **Nasdaq Data Link (Time Series and Table data)** (AI, Data & Automation): `https://api.universalmcp.app/mcp/nasdaq-data-link-time-series-and-table-data` | Guide: https://universalmcp.app/mcp/nasdaq-data-link-time-series-and-table-data
+- **Exponea** (AI, Data & Automation): `https://api.universalmcp.app/mcp/exponea` | Guide: https://universalmcp.app/mcp/exponea
+- **DomainTools Threat Intelligence** (AI, Data & Automation): `https://api.universalmcp.app/mcp/domaintools-threat-intelligence` | Guide: https://universalmcp.app/mcp/domaintools-threat-intelligence
+- **Alteryx** (Marketing & Analytics): `https://api.universalmcp.app/mcp/alteryx` | Guide: https://universalmcp.app/mcp/alteryx
+- **Sage Construction Management (formerly Corecon)** (Construction & Real Estate): `https://api.universalmcp.app/mcp/sage-construction-management-formerly-corecon` | Guide: https://universalmcp.app/mcp/sage-construction-management-formerly-corecon
+- **CCH Axcess Proconnect** (Legal & Compliance): `https://api.universalmcp.app/mcp/cch-axcess-proconnect` | Guide: https://universalmcp.app/mcp/cch-axcess-proconnect
+- **Talend** (AI, Data & Automation): `https://api.universalmcp.app/mcp/talend` | Guide: https://universalmcp.app/mcp/talend
+- **Infor CloudSuite Fashion** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite-fashion` | Guide: https://universalmcp.app/mcp/infor-cloudsuite-fashion
+- **Flexport** (Manufacturing & Supply Chain): `https://api.universalmcp.app/mcp/flexport` | Guide: https://universalmcp.app/mcp/flexport
+- **Talkdesk** (Customer Support & Success): `https://api.universalmcp.app/mcp/talkdesk` | Guide: https://universalmcp.app/mcp/talkdesk
+- **Veriff** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/veriff` | Guide: https://universalmcp.app/mcp/veriff
+- **Azure Web Apps** (AI, Data & Automation): `https://api.universalmcp.app/mcp/azure-web-apps` | Guide: https://universalmcp.app/mcp/azure-web-apps
+- **NetApp Intelligent Services** (Manufacturing & Supply Chain): `https://api.universalmcp.app/mcp/netapp-intelligent-services` | Guide: https://universalmcp.app/mcp/netapp-intelligent-services
+- **Infor CloudSuite Aerospace & Defense** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite-aerospace-defense` | Guide: https://universalmcp.app/mcp/infor-cloudsuite-aerospace-defense
+- **Infor CloudSuite Fashion / Retail** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite-fashion-retail` | Guide: https://universalmcp.app/mcp/infor-cloudsuite-fashion-retail
+- **Infor CloudSuite Food & Beverage** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite-food-beverage` | Guide: https://universalmcp.app/mcp/infor-cloudsuite-food-beverage
+- **Infor CloudSuite Public Sector** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite-public-sector` | Guide: https://universalmcp.app/mcp/infor-cloudsuite-public-sector
+- **Checkout.com** (Finance, FinTech & Insurance): `https://api.universalmcp.app/mcp/checkout-com` | Guide: https://universalmcp.app/mcp/checkout-com
+- **Amadeus Cytric** (Legal & Compliance): `https://api.universalmcp.app/mcp/amadeus-cytric` | Guide: https://universalmcp.app/mcp/amadeus-cytric
+- **Service Management (SMAX)** (ERP & Accounting): `https://api.universalmcp.app/mcp/service-management-smax` | Guide: https://universalmcp.app/mcp/service-management-smax
+- **Magento 2.X** (E-Commerce & Retail): `https://api.universalmcp.app/mcp/magento-2-x` | Guide: https://universalmcp.app/mcp/magento-2-x
+- **Thermo Fisher Scientific** (Manufacturing & Supply Chain): `https://api.universalmcp.app/mcp/thermo-fisher-scientific` | Guide: https://universalmcp.app/mcp/thermo-fisher-scientific
+- **NielsenIQ Activate** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/nielseniq-activate` | Guide: https://universalmcp.app/mcp/nielseniq-activate
+- **NetDocuments** (Legal & Compliance): `https://api.universalmcp.app/mcp/netdocuments` | Guide: https://universalmcp.app/mcp/netdocuments
+- **Juniper Cloud-Native Router-JCNR** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/juniper-cloud-native-router-jcnr` | Guide: https://universalmcp.app/mcp/juniper-cloud-native-router-jcnr
+- **Workforce** (HR & Payroll): `https://api.universalmcp.app/mcp/workforce` | Guide: https://universalmcp.app/mcp/workforce
+- **Jaggaer** (ERP & Accounting): `https://api.universalmcp.app/mcp/jaggaer` | Guide: https://universalmcp.app/mcp/jaggaer
+- **Hostaway** (Manufacturing & Supply Chain): `https://api.universalmcp.app/mcp/hostaway` | Guide: https://universalmcp.app/mcp/hostaway
+- **Microsoft Excel** (Other B2B Software): `https://api.universalmcp.app/mcp/microsoft-excel` | Guide: https://universalmcp.app/mcp/microsoft-excel
+- **Infor CloudSuite Financials & Supply Management** (ERP & Accounting): `https://api.universalmcp.app/mcp/infor-cloudsuite-financials-supply-management` | Guide: https://universalmcp.app/mcp/infor-cloudsuite-financials-supply-management
+- **Rubrik For Microsoft 365 Protection** (Legal & Compliance): `https://api.universalmcp.app/mcp/rubrik-for-microsoft-365-protection` | Guide: https://universalmcp.app/mcp/rubrik-for-microsoft-365-protection
+- **ISV Storage Offer** (ERP & Accounting): `https://api.universalmcp.app/mcp/isv-storage-offer` | Guide: https://universalmcp.app/mcp/isv-storage-offer
+- **Worldpay For Platforms** (Finance, FinTech & Insurance): `https://api.universalmcp.app/mcp/worldpay-for-platforms` | Guide: https://universalmcp.app/mcp/worldpay-for-platforms
+- **Creo+ SaaS Product Enhancing Design Collaboration** (Collaboration & Productivity): `https://api.universalmcp.app/mcp/creo-saas-product-enhancing-design-collaboration` | Guide: https://universalmcp.app/mcp/creo-saas-product-enhancing-design-collaboration
+- **Blackbaud Tuition Management** (Education & Nonprofit/Civic): `https://api.universalmcp.app/mcp/blackbaud-tuition-management` | Guide: https://universalmcp.app/mcp/blackbaud-tuition-management
+- **Microsoft Dynamics AX** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/microsoft-dynamics-ax` | Guide: https://universalmcp.app/mcp/microsoft-dynamics-ax
+- **Microsoft Dynamics GP** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/microsoft-dynamics-gp` | Guide: https://universalmcp.app/mcp/microsoft-dynamics-gp
+- **Microsoft Dynamics NAV** (Other B2B Software): `https://api.universalmcp.app/mcp/microsoft-dynamics-nav` | Guide: https://universalmcp.app/mcp/microsoft-dynamics-nav
+- **Microsoft Dynamics SL** (Other B2B Software): `https://api.universalmcp.app/mcp/microsoft-dynamics-sl` | Guide: https://universalmcp.app/mcp/microsoft-dynamics-sl
+- **Zscaler** (Other B2B Software): `https://api.universalmcp.app/mcp/zscaler` | Guide: https://universalmcp.app/mcp/zscaler
+- **Riverbed Netprofiler Licensed** (Marketing & Analytics): `https://api.universalmcp.app/mcp/riverbed-netprofiler-licensed` | Guide: https://universalmcp.app/mcp/riverbed-netprofiler-licensed
+- **eMoney Advisor** (AI, Data & Automation): `https://api.universalmcp.app/mcp/emoney-advisor` | Guide: https://universalmcp.app/mcp/emoney-advisor
+- **RSA Advisor for Admin Threats** (DevOps & IT/Security): `https://api.universalmcp.app/mcp/rsa-advisor-for-admin-threats` | Guide: https://universalmcp.app/mcp/rsa-advisor-for-admin-threats
+- **Instructure** (Education & Nonprofit/Civic): `https://api.universalmcp.app/mcp/instructure` | Guide: https://universalmcp.app/mcp/instructure
+- **New Relic** (Other B2B Software): `https://api.universalmcp.app/mcp/new-relic` | Guide: https://universalmcp.app/mcp/new-relic
+- **SOTI ONE Platform (Cloud)** (Logistics & Fleet): `https://api.universalmcp.app/mcp/soti-one-platform-cloud` | Guide: https://universalmcp.app/mcp/soti-one-platform-cloud
+- **TimescaleDB** (E-Commerce & Retail): `https://api.universalmcp.app/mcp/timescaledb` | Guide: https://universalmcp.app/mcp/timescaledb
+- **Adobe Workfront** (Other B2B Software): `https://api.universalmcp.app/mcp/adobe-workfront` | Guide: https://universalmcp.app/mcp/adobe-workfront

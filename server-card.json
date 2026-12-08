@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "serverInfo": {
+    "name": "universal-mcp",
+    "title": "Universal MCP",
+    "version": "2026-12-04",
+    "description": "Connect 167,877 software tools to ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, VS Code, Cursor, Claude Code, or any remote MCP AI agent in seconds. 100% Free, read-only defaults, per-person permissions, zero stored business data.",
+    "websiteUrl": "https://universalmcp.app/"
+  },
+  "provider": {
+    "name": "Lancaster Agentic LLC",
+    "url": "https://lancasteragentic.com/",
+    "email": "support@universalmcp.app"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://api.universalmcp.app/mcp",
+    "perSoftwarePattern": "https://api.universalmcp.app/mcp/{slug}"
+  },
+  "authentication": {
+    "type": "oauth2.1",
+    "pkce": "S256",
+    "dynamicClientRegistration": true,
+    "protectedResourceMetadata": "https://api.universalmcp.app/.well-known/oauth-protected-resource/mcp",
+    "authorizationServerMetadata": "https://api.universalmcp.app/.well-known/oauth-authorization-server"
+  },
+  "publicDirectoryMcp": {
+    "transport": "streamable-http",
+    "endpoint": "https://universalmcp.app/mcp/directory",
+    "authentication": "none",
+    "readOnly": true,
+    "tools": [
+      "search_software"
+    ]
+  },
+  "agentSearch": {
+    "endpoint": "https://universalmcp.app/.well-known/search",
+    "methods": [
+      "GET",
+      "QUERY"
+    ],
+    "mediaType": "text/markdown"
+  },
+  "documentation": {
+    "agentSetup": "https://universalmcp.app/agent-setup",
+    "githubPagesMirror": "https://lancasteragentic.github.io/",
+    "llmsTxt": "https://universalmcp.app/llms.txt",
+    "llmsFullTxt": "https://universalmcp.app/llms-full.txt",
+    "markdownHome": "https://universalmcp.app/index.md",
+    "markdownGuidePattern": "https://universalmcp.app/mcp/{slug}.md",
+    "aiCatalog": "https://universalmcp.app/.well-known/ai-catalog.json",
+    "apiCatalog": "https://universalmcp.app/.well-known/api-catalog",
+    "agentSkills": "https://universalmcp.app/.well-known/agent-skills/index.json"
+  }
+}
