@@ -1,0 +1,59 @@
+{
+  "name": "universalmcp",
+  "version": "1.0.0",
+  "description": "100% Free zero-dependency CLI & remote Streamable HTTP MCP bridge connecting ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, and Windsurf to 100,000+ business software tools.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Lancaster Agentic LLC",
+    "email": "ops@universalmcp.app",
+    "url": "https://universalmcp.app"
+  },
+  "homepage": "https://universalmcp.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LancasterAgentic/universalmcp.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/LancasterAgentic/universalmcp/issues",
+    "email": "ops@universalmcp.app"
+  },
+  "bin": {
+    "universalmcp": "bin/universalmcp.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/universalmcp.test.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "mcp-cli",
+    "remote-mcp",
+    "streamable-http",
+    "chatgpt",
+    "claude",
+    "gemini",
+    "claude-code",
+    "cursor",
+    "vscode",
+    "windsurf",
+    "cline",
+    "ai-agents",
+    "oauth2",
+    "openapi",
+    "universalmcp"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
