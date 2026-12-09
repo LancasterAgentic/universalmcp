@@ -254,19 +254,17 @@ export function openInBrowser(url, opts = {}) {
   if (parsed.protocol !== "https:") return false;
   const spawnImpl = opts.spawn || spawn;
   const platform = opts.platform || process.platform;
+  const href = parsed.toString();
+  const [cmd, args] =
+    platform === "darwin"
+      ? ["open", [href]]
+      : platform === "win32"
+        ? ["rundll32.exe", ["url.dll,FileProtocolHandler", href]]
+        : ["xdg-open", [href]];
   try {
-    if (platform === "darwin") {
-      spawnImpl("open", [parsed.toString()], { detached: true, stdio: "ignore" }).unref?.();
-      return true;
-    }
-    if (platform === "win32") {
-      spawnImpl("rundll32.exe", ["url.dll,FileProtocolHandler", parsed.toString()], {
-        detached: true,
-        stdio: "ignore",
-      }).unref?.();
-      return true;
-    }
-    spawnImpl("xdg-open", [parsed.toString()], { detached: true, stdio: "ignore" }).unref?.();
+    const child = spawnImpl(cmd, args, { detached: true, stdio: "ignore" });
+    child?.on?.("error", () => {});
+    child?.unref?.();
     return true;
   } catch {
     return false;
@@ -546,6 +544,7 @@ export async function runBridge(slug = "", opts = {}) {
   const fetchImpl = opts.fetch || fetch;
   const input = opts.input || process.stdin;
   const output = opts.output || process.stdout;
+  const stderr = opts.stderr || process.stderr;
   const envToken = opts.envToken !== undefined ? opts.envToken : process.env.UNIVERSALMCP_TOKEN || "";
   const inv = readPackageMeta().name === "universalmcp" ? "npx universalmcp" : `npx ${readPackageMeta().name}`;
 
@@ -579,7 +578,7 @@ export async function runBridge(slug = "", opts = {}) {
       let sid = res.headers.get("mcp-session-id");
       if (sid) sessionId = sid;
 
-      if (res.status === 401 && !envToken && storedCred?.refresh_token) {
+      if (res.status === 401 && !envToken) {
         const latest = findCredentialFor(target, credPath);
         if (latest && latest.access_token && latest.access_token !== token) {
           storedCred = latest;
@@ -590,46 +589,94 @@ export async function runBridge(slug = "", opts = {}) {
         }
         if (res.status === 401) {
           const toRefresh = latest?.refresh_token ? latest : storedCred;
-          const refreshed = await refreshStoredToken(toRefresh, apiOrigin, credPath, fetchImpl);
-          if (refreshed) {
-            storedCred = refreshed;
-            token = refreshed.access_token;
-            res = await postLine(trimmed);
-            sid = res.headers.get("mcp-session-id");
-            if (sid) sessionId = sid;
-          } else {
-            storedCred = null;
-            token = "";
+          if (toRefresh?.refresh_token) {
+            const refreshed = await refreshStoredToken(toRefresh, apiOrigin, credPath, fetchImpl);
+            if (refreshed) {
+              storedCred = refreshed;
+              token = refreshed.access_token;
+              res = await postLine(trimmed);
+              sid = res.headers.get("mcp-session-id");
+              if (sid) sessionId = sid;
+            } else {
+              storedCred = null;
+              token = "";
+            }
           }
         }
       }
 
       if (res.status === 401) {
-        const meta = res.headers.get("www-authenticate") || "";
-        const loginHint = sanitizeSlug(slug) ? `${inv} login ${sanitizeSlug(slug)}` : `${inv} login`;
-        const err = {
-          jsonrpc: "2.0",
-          id: parsed.id ?? null,
-          error: {
-            code: -32001,
-            message: `Authentication required for ${target}. Run \`${loginHint}\` to sign in, connect natively via Streamable HTTP OAuth 2.1, or set UNIVERSALMCP_TOKEN. (${meta})`,
-          },
-        };
-        output.write(JSON.stringify(err) + "\n");
+        if (parsed.id !== undefined) {
+          const meta = res.headers.get("www-authenticate") || "";
+          const loginHint = sanitizeSlug(slug) ? `${inv} login ${sanitizeSlug(slug)}` : `${inv} login`;
+          const err = {
+            jsonrpc: "2.0",
+            id: parsed.id,
+            error: {
+              code: -32001,
+              message: `Authentication required for ${target}. Run \`${loginHint}\` to sign in, connect natively via Streamable HTTP OAuth 2.1, or set UNIVERSALMCP_TOKEN. (${meta})`,
+            },
+          };
+          output.write(JSON.stringify(err) + "\n");
+        } else {
+          stderr.write(`Authentication required for ${target} (dropping notification).\n`);
+        }
         continue;
       }
 
-      const ct = res.headers.get("content-type") || "";
+      const ct = (res.headers.get("content-type") || "").toLowerCase();
       const body = await res.text();
       if (ct.includes("text/event-stream")) {
         for (const chunk of body.split(/\r?\n/)) {
           if (chunk.startsWith("data:")) {
             const payload = chunk.slice(5).trim();
-            if (payload) output.write(payload + "\n");
+            if (payload) {
+              try {
+                JSON.parse(payload);
+                output.write(payload + "\n");
+              } catch {
+                stderr.write(`Ignoring non-JSON SSE data from ${target}\n`);
+              }
+            }
           }
         }
-      } else if (body.trim()) {
-        output.write(body.trim() + "\n");
+        continue;
+      }
+
+      const trimmedBody = body.trim();
+      if (trimmedBody) {
+        let isJsonRpc = false;
+        try {
+          const parsedBody = JSON.parse(trimmedBody);
+          isJsonRpc =
+            (parsedBody !== null && typeof parsedBody === "object" && parsedBody.jsonrpc === "2.0") ||
+            (Array.isArray(parsedBody) &&
+              parsedBody.every((item) => item !== null && typeof item === "object" && item.jsonrpc === "2.0"));
+        } catch {
+          isJsonRpc = false;
+        }
+        if (isJsonRpc) {
+          output.write(trimmedBody + "\n");
+          continue;
+        }
+      }
+
+      const isErrorStatus = res.status >= 400;
+      if (isErrorStatus || trimmedBody) {
+        const reason = isErrorStatus
+          ? `Upstream HTTP ${res.status} from ${target}`
+          : `Unexpected non-JSON response (HTTP ${res.status}) from ${target}`;
+        if (parsed.id !== undefined) {
+          output.write(
+            JSON.stringify({
+              jsonrpc: "2.0",
+              id: parsed.id,
+              error: { code: -32603, message: reason },
+            }) + "\n",
+          );
+        } else {
+          stderr.write(`${reason}\n`);
+        }
       }
     } catch (e) {
       if (parsed.id !== undefined) {

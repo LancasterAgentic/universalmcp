@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { EventEmitter } from "node:events";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -12,6 +13,7 @@ import {
   findCredentialFor,
   generateClientConfig,
   guideFor,
+  openInBrowser,
   runBridge,
   runCli,
   runLogin,
@@ -274,7 +276,149 @@ test("OAuth device flow login and stdio bridge token refresh", async () => {
   }
 });
 
+test("openInBrowser absorbs async ENOENT error events and selects platform command cleanly", () => {
+  const calls = [];
+  const fakeSpawn = (cmd, args) => {
+    calls.push({ cmd, args });
+    const emitter = new EventEmitter();
+    emitter.unref = () => {};
+    queueMicrotask(() => emitter.emit("error", Object.assign(new Error("spawn xdg-open ENOENT"), { code: "ENOENT" })));
+    return emitter;
+  };
+
+  assert.equal(openInBrowser("https://app.universalmcp.app/connect?system=hubspot", { spawn: fakeSpawn, platform: "linux" }), true);
+  assert.equal(openInBrowser("https://app.universalmcp.app/connect?system=hubspot", { spawn: fakeSpawn, platform: "darwin" }), true);
+  assert.equal(openInBrowser("https://app.universalmcp.app/connect?system=hubspot", { spawn: fakeSpawn, platform: "win32" }), true);
+  assert.equal(openInBrowser("javascript:alert(1)", { spawn: fakeSpawn, platform: "linux" }), false);
+
+  assert.deepEqual(calls.map((c) => c.cmd), ["xdg-open", "open", "rundll32.exe"]);
+});
+
+test("runBridge recovers when credentials appear on disk after startup without restart", async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "umcp-bridge-recover-"));
+  const credPath = path.join(tmpDir, "credentials.json");
+  try {
+    const out = makeCapture();
+    const err = makeCapture();
+    let requestCount = 0;
+    const input = Readable.from(['{"jsonrpc":"2.0","id":11,"method":"tools/list"}\n']);
+
+    await runBridge("hubspot", {
+      credPath,
+      input,
+      output: out.stream,
+      stderr: err.stream,
+      envToken: "",
+      fetch: async (_url, init) => {
+        requestCount += 1;
+        if (requestCount === 1) {
+          assert.equal(init.headers.Authorization, undefined);
+          // Simulate user running `npx universalmcp login hubspot` in another terminal before retry.
+          saveCredentials(
+            {
+              access_token: "tok_fresh_from_login",
+              client_id: "cli_999",
+              resource: "https://api.universalmcp.app/mcp/hubspot",
+            },
+            credPath,
+          );
+          return { status: 401, headers: new Headers({ "www-authenticate": "Bearer" }), async text() { return ""; } };
+        }
+        assert.equal(init.headers.Authorization, "Bearer tok_fresh_from_login");
+        return {
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          async text() {
+            return JSON.stringify({ jsonrpc: "2.0", id: 11, result: { tools: [] } });
+          },
+        };
+      },
+    });
+
+    assert.equal(requestCount, 2);
+    assert.deepEqual(JSON.parse(out.text().trim()), { jsonrpc: "2.0", id: 11, result: { tools: [] } });
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("runBridge handles non-JSON 502 HTML errors cleanly and suppresses responses to notifications", async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "umcp-bridge-errors-"));
+  const credPath = path.join(tmpDir, "credentials.json");
+  try {
+    const out = makeCapture();
+    const err = makeCapture();
+    let call = 0;
+    const input = Readable.from([
+      '{"jsonrpc":"2.0","id":21,"method":"ping"}\n',
+      '{"jsonrpc":"2.0","method":"notifications/initialized"}\n',
+      '{"jsonrpc":"2.0","method":"notifications/cancelled"}\n',
+      '{"jsonrpc":"2.0","id":22,"method":"ping"}\n',
+    ]);
+
+    await runBridge("hubspot", {
+      credPath,
+      input,
+      output: out.stream,
+      stderr: err.stream,
+      envToken: "tok_static",
+      fetch: async () => {
+        call += 1;
+        if (call === 1) {
+          return {
+            status: 502,
+            headers: new Headers({ "content-type": "text/html" }),
+            async text() {
+              return "<html><body>502 Bad Gateway</body></html>";
+            },
+          };
+        }
+        if (call === 2) {
+          return {
+            status: 401,
+            headers: new Headers({ "www-authenticate": "Bearer" }),
+            async text() {
+              return "";
+            },
+          };
+        }
+        if (call === 3) {
+          return {
+            status: 503,
+            headers: new Headers({ "content-type": "text/html" }),
+            async text() {
+              return "<html>Service Unavailable</html>";
+            },
+          };
+        }
+        return {
+          status: 401,
+          headers: new Headers({ "www-authenticate": "Bearer" }),
+          async text() {
+            return "";
+          },
+        };
+      },
+    });
+
+    const lines = out.text().trim().split("\n").map((l) => JSON.parse(l));
+    assert.equal(lines.length, 2, "Only requests with id should emit stdout JSON-RPC errors");
+    assert.equal(lines[0].id, 21);
+    assert.equal(lines[0].error.code, -32603);
+    assert.match(lines[0].error.message, /Upstream HTTP 502/);
+    assert.doesNotMatch(out.text(), /<html>/);
+    assert.equal(lines[1].id, 22);
+    assert.equal(lines[1].error.code, -32001);
+    assert.match(err.text(), /dropping notification/);
+    assert.match(err.text(), /Upstream HTTP 503/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test("brand, legal, and copy guardrails across all package files", () => {
+  const binBytes = fs.readFileSync(path.join(PKG_DIR, "bin", "universalmcp.mjs"));
+  assert.equal(binBytes.filter((b) => b === 13).length, 0, "bin/universalmcp.mjs must use POSIX LF line endings");
   const pkg = JSON.parse(fs.readFileSync(path.join(PKG_DIR, "package.json"), "utf8"));
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.license, "MIT");
