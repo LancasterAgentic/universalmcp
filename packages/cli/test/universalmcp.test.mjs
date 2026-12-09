@@ -416,6 +416,141 @@ test("runBridge handles non-JSON 502 HTML errors cleanly and suppresses response
   }
 });
 
+test("runLogin supports --client-id / UNIVERSALMCP_CLIENT_ID and handles 400 DCR/device rejections gracefully", async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "umcp-login-p1-"));
+  const credPath = path.join(tmpDir, "credentials.json");
+  try {
+    // 1. Anonymous DCR returning 400 invalid_client_metadata must return exit code 1 with clean stderr hint (no throw)
+    const err1 = makeCapture();
+    const code1 = await runCli(["login", "hubspot"], {
+      credPath,
+      stderr: err1.stream,
+      clientId: "",
+      sleep: async () => {},
+      fetch: async () => ({
+        ok: false,
+        status: 400,
+        async json() {
+          return {
+            error: "invalid_client_metadata",
+            error_description: "device_code grant requires an operator-registered client",
+          };
+        },
+      }),
+    });
+    assert.equal(code1, 1);
+    assert.match(err1.text(), /invalid_client_metadata/);
+    assert.match(err1.text(), /UNIVERSALMCP_CLIENT_ID/);
+
+    // 2. Operator-registered --client-id skips /oauth/register and goes straight to /oauth/device/code
+    const seenUrls = [];
+    const err2 = makeCapture();
+    const code2 = await runCli(["login", "hubspot", "--client-id", "op_cli_42"], {
+      credPath,
+      stderr: err2.stream,
+      sleep: async () => {},
+      fetch: async (url) => {
+        seenUrls.push(url);
+        if (url.endsWith("/oauth/device/code")) {
+          return {
+            ok: true,
+            status: 200,
+            async json() {
+              return {
+                device_code: "dev_42",
+                user_code: "WXYZ-9999",
+                verification_uri: "https://app.universalmcp.app/device",
+                expires_in: 600,
+                interval: 1,
+              };
+            },
+          };
+        }
+        return {
+          ok: true,
+          status: 200,
+          async json() {
+            return { access_token: "tok_op_42" };
+          },
+        };
+      },
+    });
+    assert.equal(code2, 0);
+    assert.equal(seenUrls.some((u) => u.endsWith("/oauth/register")), false, "Must skip anonymous DCR when --client-id is set");
+    assert.equal(seenUrls[0].endsWith("/oauth/device/code"), true);
+    assert.equal(findCredentialFor("https://api.universalmcp.app/mcp/hubspot", credPath)?.access_token, "tok_op_42");
+
+    // 3. UNIVERSALMCP_CLIENT_ID env var + 400 unauthorized_client from /oauth/device/code returns clean exit 1
+    const prevEnv = process.env.UNIVERSALMCP_CLIENT_ID;
+    process.env.UNIVERSALMCP_CLIENT_ID = "bad_client_id";
+    try {
+      const err3 = makeCapture();
+      const res3 = await runLogin("hubspot", {
+        credPath: path.join(tmpDir, "empty.json"),
+        stderr: err3.stream,
+        sleep: async () => {},
+        fetch: async (url) => {
+          assert.equal(url.endsWith("/oauth/device/code"), true);
+          return {
+            ok: false,
+            status: 400,
+            async json() {
+              return { error: "unauthorized_client", error_description: "client not permitted for device_code" };
+            },
+          };
+        },
+      });
+      assert.equal(res3.ok, false);
+      assert.equal(res3.error, "unauthorized_client");
+      assert.match(err3.text(), /unauthorized_client/);
+      assert.match(err3.text(), /UNIVERSALMCP_TOKEN/);
+    } finally {
+      if (prevEnv === undefined) delete process.env.UNIVERSALMCP_CLIENT_ID;
+      else process.env.UNIVERSALMCP_CLIENT_ID = prevEnv;
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("runBridge ignores primitive JSON lines, normalizes multi-line JSON-RPC, and actions prints not-found message", async () => {
+  const out = makeCapture();
+  const input = Readable.from(['null\n', '42\n', '{"jsonrpc":"2.0","id":31,"method":"ping"}\n']);
+  await runBridge("hubspot", {
+    input,
+    output: out.stream,
+    envToken: "tok_static",
+    fetch: async () => ({
+      status: 200,
+      headers: new Headers({ "content-type": "application/json" }),
+      async text() {
+        return '{\n  "jsonrpc": "2.0",\n  "id": 31,\n  "result": {}\n}';
+      },
+    }),
+  });
+  const lines = out.text().trim().split("\n");
+  assert.equal(lines.length, 1);
+  assert.deepEqual(JSON.parse(lines[0]), { jsonrpc: "2.0", id: 31, result: {} });
+
+  const actOut = makeCapture();
+  const actCode = await runCli(["actions", "nonexistent-app"], {
+    stdout: actOut.stream,
+    fetch: async () => ({
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          result: {
+            content: [{ type: "text", text: JSON.stringify({ found: false, message: "Software slug not found in catalog." }) }],
+          },
+        };
+      },
+    }),
+  });
+  assert.equal(actCode, 0);
+  assert.match(actOut.text(), /Software slug not found in catalog\./);
+});
+
 test("brand, legal, and copy guardrails across all package files", () => {
   const binBytes = fs.readFileSync(path.join(PKG_DIR, "bin", "universalmcp.mjs"));
   assert.equal(binBytes.filter((b) => b === 13).length, 0, "bin/universalmcp.mjs must use POSIX LF line endings");

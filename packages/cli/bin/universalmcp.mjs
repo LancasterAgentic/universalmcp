@@ -358,7 +358,7 @@ Usage:
   ${inv} actions <slug> [query] [--mode read|write] Inspect available actions & permission areas
   ${inv} config [slug] [--client <name>]            Generate MCP config (${SUPPORTED_CLIENTS.join(", ")})
   ${inv} url [slug] [--json]                        Print remote MCP endpoint, guide & connect URL
-  ${inv} login [slug]                               Sign in via OAuth 2.0 Device Flow (RFC 8628)
+  ${inv} login [slug] [--client-id <id>]            Sign in via OAuth 2.0 Device Flow (RFC 8628)
   ${inv} bridge [slug]                              Run stdio-to-Streamable-HTTP MCP bridge
 
 Examples:
@@ -389,9 +389,14 @@ async function registerCliClient(apiOrigin, fetchImpl) {
   });
   const body = await res.json().catch(() => null);
   if (!res.ok || !body || typeof body.client_id !== "string") {
-    throw new Error(`Client registration failed (${res.status}${body?.error ? `: ${body.error}` : ""})`);
+    return {
+      ok: false,
+      status: res.status,
+      error: body?.error || `http_${res.status}`,
+      description: body?.error_description || "",
+    };
   }
-  return body.client_id;
+  return { ok: true, clientId: body.client_id };
 }
 
 async function startDeviceAuth(apiOrigin, clientId, resource, fetchImpl) {
@@ -409,6 +414,12 @@ async function startDeviceAuth(apiOrigin, clientId, resource, fetchImpl) {
   return { status: res.status, ok: res.ok, body };
 }
 
+function writeDeviceFlowHint(stderr, resource) {
+  stderr.write(
+    `Hint: Pass an operator-registered client ID via --client-id <id> or UNIVERSALMCP_CLIENT_ID, set UNIVERSALMCP_TOKEN for stdio bridge auth, or connect directly via Streamable HTTP OAuth 2.1 (${resource}).\n`,
+  );
+}
+
 export async function runLogin(slug = "", opts = {}) {
   const apiOrigin = String(opts.apiOrigin || API_ORIGIN).replace(/\/+$/, "");
   const credPath = opts.credPath || defaultCredentialsPath();
@@ -418,21 +429,55 @@ export async function runLogin(slug = "", opts = {}) {
   const now = opts.now || Date.now;
   const resource = endpointFor(slug, apiOrigin);
   const inv = readPackageMeta().name === "universalmcp" ? "npx universalmcp" : `npx ${readPackageMeta().name}`;
+  const explicitClientId = String(
+    opts.clientId !== undefined ? opts.clientId : process.env.UNIVERSALMCP_CLIENT_ID || "",
+  ).trim();
 
-  let clientId = cachedClientId(credPath);
-  const usedCached = Boolean(clientId);
+  let clientId = explicitClientId || cachedClientId(credPath);
+  const usedCached = !explicitClientId && Boolean(clientId);
   if (!clientId) {
-    clientId = await registerCliClient(apiOrigin, fetchImpl);
+    let reg;
+    try {
+      reg = await registerCliClient(apiOrigin, fetchImpl);
+    } catch (e) {
+      stderr.write(`Could not start sign-in (network error during client registration: ${e.message}).\n`);
+      writeDeviceFlowHint(stderr, resource);
+      return { ok: false, error: "network_error" };
+    }
+    if (!reg.ok) {
+      const desc = reg.description ? `: ${reg.description}` : "";
+      stderr.write(`Could not start sign-in (${reg.error}${desc}).\n`);
+      writeDeviceFlowHint(stderr, resource);
+      return { ok: false, error: reg.error };
+    }
+    clientId = reg.clientId;
   }
 
-  let started = await startDeviceAuth(apiOrigin, clientId, resource, fetchImpl);
-  if (usedCached && started.status === 401 && started.body?.error === "invalid_client") {
-    clientId = await registerCliClient(apiOrigin, fetchImpl);
+  let started;
+  try {
     started = await startDeviceAuth(apiOrigin, clientId, resource, fetchImpl);
+    if (usedCached && started.status === 401 && started.body?.error === "invalid_client") {
+      const reg = await registerCliClient(apiOrigin, fetchImpl);
+      if (!reg.ok) {
+        const desc = reg.description ? `: ${reg.description}` : "";
+        stderr.write(`Could not start sign-in (${reg.error}${desc}).\n`);
+        writeDeviceFlowHint(stderr, resource);
+        return { ok: false, error: reg.error };
+      }
+      clientId = reg.clientId;
+      started = await startDeviceAuth(apiOrigin, clientId, resource, fetchImpl);
+    }
+  } catch (e) {
+    stderr.write(`Could not start sign-in (network error: ${e.message}).\n`);
+    writeDeviceFlowHint(stderr, resource);
+    return { ok: false, error: "network_error" };
   }
+
   if (!started.ok || !started.body?.device_code || !started.body?.user_code) {
     const errCode = started.body?.error || `HTTP ${started.status}`;
-    stderr.write(`Could not start sign-in (${errCode}).\n`);
+    const desc = started.body?.error_description ? `: ${started.body.error_description}` : "";
+    stderr.write(`Could not start sign-in (${errCode}${desc}).\n`);
+    writeDeviceFlowHint(stderr, resource);
     return { ok: false, error: errCode };
   }
 
@@ -572,6 +617,7 @@ export async function runBridge(slug = "", opts = {}) {
     } catch {
       continue;
     }
+    if (!parsed || typeof parsed !== "object") continue;
 
     try {
       let res = await postLine(trimmed);
@@ -581,6 +627,7 @@ export async function runBridge(slug = "", opts = {}) {
       if (res.status === 401 && !envToken) {
         const latest = findCredentialFor(target, credPath);
         if (latest && latest.access_token && latest.access_token !== token) {
+          res.body?.cancel?.().catch(() => {});
           storedCred = latest;
           token = latest.access_token;
           res = await postLine(trimmed);
@@ -592,6 +639,7 @@ export async function runBridge(slug = "", opts = {}) {
           if (toRefresh?.refresh_token) {
             const refreshed = await refreshStoredToken(toRefresh, apiOrigin, credPath, fetchImpl);
             if (refreshed) {
+              res.body?.cancel?.().catch(() => {});
               storedCred = refreshed;
               token = refreshed.access_token;
               res = await postLine(trimmed);
@@ -606,6 +654,7 @@ export async function runBridge(slug = "", opts = {}) {
       }
 
       if (res.status === 401) {
+        res.body?.cancel?.().catch(() => {});
         if (parsed.id !== undefined) {
           const meta = res.headers.get("www-authenticate") || "";
           const loginHint = sanitizeSlug(slug) ? `${inv} login ${sanitizeSlug(slug)}` : `${inv} login`;
@@ -632,8 +681,8 @@ export async function runBridge(slug = "", opts = {}) {
             const payload = chunk.slice(5).trim();
             if (payload) {
               try {
-                JSON.parse(payload);
-                output.write(payload + "\n");
+                const parsedEvent = JSON.parse(payload);
+                output.write(JSON.stringify(parsedEvent) + "\n");
               } catch {
                 stderr.write(`Ignoring non-JSON SSE data from ${target}\n`);
               }
@@ -645,9 +694,10 @@ export async function runBridge(slug = "", opts = {}) {
 
       const trimmedBody = body.trim();
       if (trimmedBody) {
+        let parsedBody;
         let isJsonRpc = false;
         try {
-          const parsedBody = JSON.parse(trimmedBody);
+          parsedBody = JSON.parse(trimmedBody);
           isJsonRpc =
             (parsedBody !== null && typeof parsedBody === "object" && parsedBody.jsonrpc === "2.0") ||
             (Array.isArray(parsedBody) &&
@@ -656,7 +706,7 @@ export async function runBridge(slug = "", opts = {}) {
           isJsonRpc = false;
         }
         if (isJsonRpc) {
-          output.write(trimmedBody + "\n");
+          output.write(JSON.stringify(parsedBody) + "\n");
           continue;
         }
       }
@@ -699,7 +749,14 @@ export function parseFlags(argv) {
     const token = argv[i];
     if (token === "--json" || token === "--open" || token === "--offline") {
       flags[token.slice(2)] = true;
-    } else if (token === "--client" || token === "--limit" || token === "--category" || token === "--mode" || token === "--slug") {
+    } else if (
+      token === "--client" ||
+      token === "--client-id" ||
+      token === "--limit" ||
+      token === "--category" ||
+      token === "--mode" ||
+      token === "--slug"
+    ) {
       const next = argv[i + 1];
       if (next && !next.startsWith("--")) {
         flags[token.slice(2)] = next;
@@ -733,7 +790,8 @@ export async function runCli(argv, opts = {}) {
   }
 
   if (lower === "login") {
-    const res = await runLogin(positional[1] || flags.slug || "", opts);
+    const loginOpts = flags["client-id"] !== undefined ? { ...opts, clientId: flags["client-id"] } : opts;
+    const res = await runLogin(positional[1] || flags.slug || "", loginOpts);
     return res.ok ? 0 : 1;
   }
 
@@ -824,6 +882,10 @@ export async function runCli(argv, opts = {}) {
       const data = await getSoftwareActions(slug, { ...opts, query, mode: flags.mode });
       if (flags.json) {
         stdout.write(JSON.stringify(data, null, 2) + "\n");
+        return 0;
+      }
+      if (data?.found === false && typeof data?.message === "string") {
+        stdout.write(`${data.message}\n`);
         return 0;
       }
       const title = data?.software || data?.name || slug;
