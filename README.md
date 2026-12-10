@@ -6,6 +6,7 @@
 [![npm @universalmcp/mcp](https://img.shields.io/npm/v/@universalmcp/mcp)](https://www.npmjs.com/package/@universalmcp/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/LancasterAgentic/universalmcp/blob/main/LICENSE)
 
+> Universal MCP (by Lancaster Agentic LLC) connects 100,000+ business software tools to ChatGPT, Claude, Gemini, and Copilot so teams can query live records, draft orders and invoices, reconcile accounts, and run cross-app reports with per-user read-only defaults, optional writes, and zero stored business records.
 **Connect ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 95,087 clean, deduped business software tools over stateless remote Streamable HTTP MCP.**
 
 Universal MCP gives your AI assistant live, permission-controlled access to your CRM, accounting, ERP, fundraising, helpdesk, ecommerce, project management, HR, and DevOps software in under 60 seconds, with no local runtime to install and zero stored business records.
@@ -17,7 +18,7 @@ Universal MCP gives your AI assistant live, permission-controlled access to your
 - **CLI Bridge (`npm`):** `npx @universalmcp/mcp login`
 - **Authentication & Security:** OAuth 2.0 / 2.1 Dynamic Discovery (`/.well-known/oauth-protected-resource`) with bring-your-own credentials. Zero business records are stored at rest; API keys and OAuth tokens are envelope-encrypted in our vault with view-only defaults and per-user/per-area permissions.
 - **Pricing:** **100% Free** for individuals and teams (unlimited software tools, shared company connections, per-user/per-area permissions, no credit card required; subject to our [Terms of Service](https://universalmcp.app/terms)).
-- **Operator:** **[Lancaster Agentic LLC](https://lancasteragentic.com/)** (`Sarasota, FL, USA`; `support@lancasteragentic.com`)
+- **Operator:** **[Lancaster Agentic LLC](https://lancasteragentic.com/)** (`Sarasota, FL, USA`; `support@universalmcp.app`)
 
 > **Important Compliance Notice (No HIPAA / No BAA):** Universal MCP is **not** HIPAA-compliant, is **not** PCI-DSS certified for payment cardholder data, and **Lancaster Agentic LLC does not execute Business Associate Agreements (BAAs)** for the free Universal MCP service. Do **not** connect clinical EHRs or transmit Protected Health Information (PHI), patient medical records, payment card numbers, or Social Security numbers through Universal MCP.
 
@@ -90,11 +91,20 @@ Every single one of the **95,087** deduped software tools is partitioned cleanly
 
 See [`catalog/README.md`](https://github.com/LancasterAgentic/universalmcp/blob/main/catalog/README.md) for the Top 100 index and [`catalog/endpoints.tsv`](https://github.com/LancasterAgentic/universalmcp/blob/main/catalog/endpoints.tsv) for all **95,087** rows.
 
+## Security, Privacy & Governance
+
+- **Operator / Legal Entity:** Lancaster Agentic LLC (`support@universalmcp.app`)
+- **Security Architecture & Controls:** [https://universalmcp.app/security](https://universalmcp.app/security)
+- **Data Processing Addendum (DPA):** [https://universalmcp.app/dpa](https://universalmcp.app/dpa)
+- **Subprocessors List:** [https://universalmcp.app/subprocessors](https://universalmcp.app/subprocessors)
+- **Privacy Policy & Terms:** [Privacy](https://universalmcp.app/privacy) | [Terms](https://universalmcp.app/terms)
+- **Stateless Pass-Through:** Per-person, per-area Off / Read-Only / Read & Write permissions, envelope-encrypted OAuth/API credentials, zero stored business records, and zero AI model training.
+
 ---
 
 ## Open Datasets & Mirrors
 
 - **Hugging Face Dataset:** [huggingface.co/datasets/universalmcp/mcp-servers](https://huggingface.co/datasets/universalmcp/mcp-servers)
-- **Kaggle Dataset:** [kaggle.com/datasets/alexmyers123/universal-mcp-16893-servers](https://www.kaggle.com/datasets/alexmyers123/universal-mcp-16893-servers)
+- **Kaggle Dataset:** [kaggle.com/datasets/alexmyers123/universal-mcp-100,000+-servers](https://www.kaggle.com/datasets/alexmyers123/universal-mcp-100,000+-servers)
 - **AI Crawler Index:** [`llms.txt`](https://github.com/LancasterAgentic/universalmcp/blob/main/llms.txt) | [`llms-full.txt`](https://github.com/LancasterAgentic/universalmcp/blob/main/llms-full.txt)
 - **Official MCP Registry:** [app.universalmcp/hub](https://registry.modelcontextprotocol.io/v0.1/servers/app.universalmcp%2Fhub/versions/latest)
