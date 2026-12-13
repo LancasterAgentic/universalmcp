@@ -1,6 +1,6 @@
 # Universal MCP
 
-> Stateless remote Streamable HTTP MCP hub connecting ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 95,087 clean, deduped software tools with OAuth 2.0 / 2.1 Dynamic Discovery. 100% Free for individuals and teams. Zero business records stored at rest (API keys and OAuth tokens are envelope-encrypted in vault). Operated by Lancaster Agentic LLC.
+> Stateless remote Streamable HTTP MCP hub connecting ChatGPT, Claude, Gemini, Claude Code, Cursor, VS Code, Windsurf, and other AI tools to 95,087 clean, deduped software tools with OAuth 2.0 / 2.1 Dynamic Discovery. Free for everyday apps · 14-day free trial on ERPs & enterprise systems. Zero business records stored at rest (API keys and OAuth tokens are envelope-encrypted in vault). Operated by Lancaster Agentic LLC.
 
 ## Core Endpoints
 
